@@ -67,8 +67,8 @@
 
 .dark {
   --background-val: #161310;
-  --foreground-val: #faf7f2;
-  --muted-val: #e7e0d6;
+  --foreground-val: #faf6f0;
+  --muted-val: #e6d9c8;
   --card-val: #221e1a;
   --border-val: #3f3832;
   --success-val: #4ade80;
@@ -397,10 +397,57 @@ html {
   color: #292524 !important;
 }
 
-.dark .text-slate-400,
-.dark .text-slate-500,
+.dark .text-slate-950,
+.dark .text-slate-900,
+.dark .text-slate-800 {
+  color: #faf6f0 !important;
+}
+
+.dark .text-slate-700,
 .dark .text-slate-600 {
-  color: #f5f0e8 !important;
+  color: #f3e6d4 !important;
+}
+
+.dark .text-slate-500,
+.dark .text-slate-400,
+.dark .text-slate-300 {
+  color: #e6d3bc !important;
+}
+
+.dark .text-primary,
+.dark .hover\:text-primary:hover {
+  color: #e7eefc !important;
+}
+
+.dark .text-gradient {
+  color: #f6ead8 !important;
+}
+
+.theme-pink.dark .text-primary,
+.theme-pink.dark .hover\:text-primary:hover {
+  color: #fce7f3 !important;
+}
+
+.dark .bg-white,
+.dark .bg-slate-50,
+.dark .bg-slate-100,
+.dark [class*="bg-slate-50/"],
+.dark [class*="bg-white/"] {
+  background-color: #221e1a !important;
+}
+
+.dark .bg-white:has(img) {
+  background-color: #ffffff !important;
+}
+
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-white {
+  border-color: #5c534a !important;
+}
+
+.dark ::placeholder {
+  color: #e6d3bc;
 }
 
 /* Leaflet Map Styles */
