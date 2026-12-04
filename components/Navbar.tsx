@@ -3,11 +3,11 @@
 import Link from "next/link";
 import Image from "next/image";
 import {
+  ChevronDown,
   Menu,
   X,
   Phone,
   Globe,
-  Users,
   Download,
   Home,
   LayoutDashboard,
@@ -51,6 +51,7 @@ export default function Navbar() {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [isDark, setIsDark] = useState(false);
+  const [mobileGroup, setMobileGroup] = useState<"students" | "properties" | null>(null);
 
   useEffect(() => {
     const storedTheme = localStorage.getItem("theme");
@@ -180,14 +181,17 @@ export default function Navbar() {
     }
   };
 
-  const navLinks = [
-    { name: "الرئيسية", href: "/" },
-    { name: "سكن الشباب", href: "/students" },
-    { name: "سكن الطالبات", href: "/studentesses" },
-    { name: "شقق للإيجار", href: "/rentals" },
-    { name: "عقارات للبيع", href: "/sales" },
+  const studentLinks = [
+    { name: "سكن شباب", href: "/students" },
+    { name: "سكن طالبات", href: "/studentesses" },
+  ];
+  const propertyLinks = [
     { name: "مكاتب", href: "/offices" },
     { name: "مستودعات", href: "/warehouses" },
+    { name: "شقق للإيجار", href: "/rentals" },
+    { name: "عقارات للبيع", href: "/sales" },
+  ];
+  const restLinks = [
     { name: "شريك سكن", href: "/roommate" },
     { name: "الخدمات القريبة", href: "/nearby-services" },
   ];
@@ -195,15 +199,13 @@ export default function Navbar() {
   return (
     <>
       <nav
-        className={`fixed z-50 transition-all duration-300 left-0 right-0 top-0 border-b border-border bg-white/95 px-3 py-1 backdrop-blur-xl md:left-1/2 md:right-auto md:top-3 md:w-max md:max-w-[calc(100%-1.5rem)] md:-translate-x-1/2 md:rounded-full md:border md:px-2 md:py-1 md:shadow-sm ${
-          scrolled ? "md:shadow-md" : ""
+        className={`fixed top-0 left-0 right-0 z-50 border-b border-border bg-white/95 backdrop-blur-xl ${
+          scrolled ? "shadow-sm" : ""
         }`}
       >
-        <div className="mx-auto max-w-7xl md:max-w-none">
-          <div className="flex h-12 items-center justify-between gap-2 md:h-auto md:justify-start md:gap-2">
-            {/* Right Side: Logo */}
-            <Link href="/" className="flex items-center gap-3 group">
-              <div className="relative w-9 h-9 overflow-hidden rounded-lg bg-white border border-slate-100 flex items-center justify-center p-0.5 group-hover:rotate-[10deg] transition-transform duration-500">
+        <div className="flex h-14 w-full items-center gap-2 px-4 lg:px-6">
+            <Link href="/" className="flex shrink-0 items-center gap-2">
+              <div className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg border border-slate-100 bg-white p-0.5">
                 <Image
                   src="/logo.png"
                   alt="لوجو سكنو"
@@ -213,32 +215,78 @@ export default function Navbar() {
                 />
               </div>
               <div className="flex flex-col">
-                <span className="text-base font-bold text-slate-900 leading-none">
+                <span className="text-base font-bold leading-none text-slate-900">
                   سكنو
                 </span>
-                <span className="text-xs font-semibold text-slate-600 mt-0.5">
+                <span className="mt-0.5 text-xs font-semibold text-slate-600">
                   SAKANNU
                 </span>
               </div>
             </Link>
 
-            {/* Center Links (Desktop) */}
-            <div className="hidden md:flex items-center px-1">
-              <div className="flex items-center gap-2.5">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.name}
-                    href={link.href}
-                    className="text-sm font-bold text-slate-800 hover:text-primary transition-colors whitespace-nowrap"
-                  >
-                    {link.name}
-                  </Link>
-                ))}
+            <div className="hidden min-w-0 items-center gap-0.5 lg:flex">
+              <Link
+                href="/"
+                className="rounded-lg px-3 py-2 text-sm font-bold text-slate-800 hover:bg-primary/5 hover:text-primary"
+              >
+                الرئيسية
+              </Link>
+              <div className="group relative">
+                <button
+                  type="button"
+                  className="flex items-center gap-1 rounded-lg px-2.5 py-2 text-sm font-bold text-slate-800 hover:bg-primary/5 hover:text-primary"
+                >
+                  سكنات طلابية
+                  <ChevronDown size={14} className="transition-transform group-hover:rotate-180" />
+                </button>
+                <div className="invisible absolute right-0 top-full z-50 pt-1 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                  <div className="min-w-44 rounded-xl border border-border bg-white p-1 shadow-lg">
+                    {studentLinks.map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        className="block rounded-lg px-3 py-2 text-sm font-bold text-slate-800 hover:bg-primary/5 hover:text-primary"
+                      >
+                        {link.name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
               </div>
+              <div className="group relative">
+                <button
+                  type="button"
+                  className="flex items-center gap-1 rounded-lg px-2.5 py-2 text-sm font-bold text-slate-800 hover:bg-primary/5 hover:text-primary"
+                >
+                  عقارات
+                  <ChevronDown size={14} className="transition-transform group-hover:rotate-180" />
+                </button>
+                <div className="invisible absolute right-0 top-full z-50 pt-1 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                  <div className="min-w-48 rounded-xl border border-border bg-white p-1 shadow-lg">
+                    {propertyLinks.map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        className="block rounded-lg px-3 py-2 text-sm font-bold text-slate-800 hover:bg-primary/5 hover:text-primary"
+                      >
+                        {link.name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              {restLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="rounded-lg px-2.5 py-2 text-sm font-bold text-slate-800 hover:bg-primary/5 hover:text-primary"
+                >
+                  {link.name}
+                </Link>
+              ))}
             </div>
 
-            {/* Left Side: Actions */}
-            <div className="hidden md:flex items-center gap-2">
+            <div className="ms-auto hidden shrink-0 items-center gap-1.5 lg:flex">
               {currentUser ? (
                 <div className="flex items-center gap-2 border-l border-slate-200 pl-2 h-8">
                   {isAdmin ? (
@@ -315,7 +363,7 @@ export default function Navbar() {
             </div>
 
             {/* Mobile Menu Button */}
-            <div className="md:hidden flex items-center gap-2">
+            <div className="flex items-center gap-2 lg:hidden">
               {deferredPrompt && (
                 <button
                   onClick={handleInstallClick}
@@ -350,14 +398,14 @@ export default function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsOpen(false)}
-              className="fixed inset-0 bg-slate-900/40 backdrop-blur-md z-[60] md:hidden"
+              className="fixed inset-0 bg-slate-900/40 backdrop-blur-md z-[60] lg:hidden"
             />
             <motion.div
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 30, stiffness: 300 }}
-              className="fixed top-0 bottom-0 right-0 w-[85%] max-w-[320px] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 z-[100] md:hidden flex flex-col shadow-[-20px_0_60px_rgba(0,0,0,0.15)] overflow-hidden"
+              className="fixed top-0 bottom-0 right-0 w-[85%] max-w-[320px] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 z-[100] lg:hidden flex flex-col shadow-[-20px_0_60px_rgba(0,0,0,0.15)] overflow-hidden"
             >
               {/* Header */}
               <div className="p-6 pb-2 flex flex-col gap-6 text-right w-full">
@@ -381,28 +429,62 @@ export default function Navbar() {
               </div>
 
               {/* Navigation Links */}
-              <div className="flex-1 px-4 py-8 space-y-2">
-                {navLinks.map((link) => (
+              <div className="flex-1 overflow-y-auto px-4 py-6 space-y-1">
+                <Link
+                  href="/"
+                  onClick={() => setIsOpen(false)}
+                  className="flex items-center justify-between rounded-xl bg-primary/5 p-3 text-primary"
+                >
+                  <Home size={18} />
+                  <span className="text-base font-bold">الرئيسية</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setMobileGroup((current) => (current === "students" ? null : "students"))}
+                  className="flex w-full items-center justify-between rounded-xl p-3 text-slate-800 hover:bg-slate-50"
+                >
+                  <ChevronDown size={16} className={mobileGroup === "students" ? "rotate-180" : ""} />
+                  <span className="text-base font-bold">سكنات طلابية</span>
+                </button>
+                {mobileGroup === "students" &&
+                  studentLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setIsOpen(false)}
+                      className="block rounded-xl px-3 py-2 text-right text-sm font-bold text-slate-700 hover:bg-primary/5 hover:text-primary"
+                    >
+                      {link.name}
+                    </Link>
+                  ))}
+                <button
+                  type="button"
+                  onClick={() => setMobileGroup((current) => (current === "properties" ? null : "properties"))}
+                  className="flex w-full items-center justify-between rounded-xl p-3 text-slate-800 hover:bg-slate-50"
+                >
+                  <ChevronDown size={16} className={mobileGroup === "properties" ? "rotate-180" : ""} />
+                  <span className="text-base font-bold">عقارات</span>
+                </button>
+                {mobileGroup === "properties" &&
+                  propertyLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setIsOpen(false)}
+                      className="block rounded-xl px-3 py-2 text-right text-sm font-bold text-slate-700 hover:bg-primary/5 hover:text-primary"
+                    >
+                      {link.name}
+                    </Link>
+                  ))}
+                {restLinks.map((link) => (
                   <Link
-                    key={link.name}
+                    key={link.href}
                     href={link.href}
                     onClick={() => setIsOpen(false)}
-                    className={`flex flex-row-reverse items-center gap-4 p-4 rounded-2xl transition-all group ${
-                      link.name === "الرئيسية"
-                        ? "bg-primary/5 text-primary"
-                        : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
-                    }`}
+                    className="flex items-center justify-between rounded-xl p-3 text-slate-800 hover:bg-slate-50"
                   >
-                    <div className="w-10 h-10 flex items-center justify-center rounded-xl transition-colors">
-                      {link.name === "الرئيسية" && <Home size={22} />}
-                      {link.name === "سكن الشباب" && <Users size={22} />}
-                      {link.name === "سكن الطالبات" && <Users size={22} />}
-                      {link.name === "شريك سكن" && <Globe size={22} />}
-                      {link.name === "الخدمات القريبة" && <Store size={22} />}
-                    </div>
-                    <span className="text-xl font-bold flex-1 text-right">
-                      {link.name}
-                    </span>
+                    {link.name === "شريك سكن" ? <Globe size={18} /> : <Store size={18} />}
+                    <span className="text-base font-bold">{link.name}</span>
                   </Link>
                 ))}
 
