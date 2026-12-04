@@ -4,8 +4,8 @@
   "description": "أول منصة فلسطينية متخصصة في توفير السكنات الطلابية الآمنة لطلاب وطالبات جامعة النجاح في نابلس. سكنات موثقة 100%",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f3f6f7",
-  "theme_color": "#14667c",
+  "background_color": "#f7f4ef",
+  "theme_color": "#1e3a5f",
   "icons": [
     {
       "src": "/icons/icon-192x192.png",

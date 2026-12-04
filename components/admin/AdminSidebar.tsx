@@ -118,10 +118,10 @@ export default function AdminSidebar({
                       onTabChange(item.id);
                       onClose();
                     }}
-                    className={`w-full flex items-center justify-between px-6 py-4 rounded-2xl transition-all font-black text-sm ${
+                    className={`w-full flex items-center justify-between px-6 py-5 rounded-2xl transition-colors font-bold text-base ${
                       activeTab === item.id
                         ? "bg-primary text-white shadow-lg shadow-primary/25"
-                        : "text-slate-500 hover:bg-white/5 hover:text-white"
+                        : "text-slate-800 hover:bg-primary/10 hover:text-primary"
                     }`}
                   >
                     <div className="flex items-center gap-4">
@@ -168,7 +168,7 @@ export default function AdminSidebar({
             <button
               key={item.id}
               onClick={() => onTabChange(item.id)}
-              className={`w-full flex items-center justify-between px-6 py-4 rounded-2xl transition-all font-black text-sm ${
+              className={`w-full flex items-center justify-between px-6 py-5 rounded-2xl transition-colors font-bold text-base ${
                 activeTab === item.id
                   ? "bg-primary text-white shadow-2xl shadow-primary/30"
                   : "text-slate-500 hover:bg-slate-50 hover:text-primary"

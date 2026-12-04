@@ -200,7 +200,7 @@ export default function Navbar() {
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
-          <div className="flex justify-between items-center h-20">
+          <div className="flex justify-between items-center h-24">
             {/* Right Side: Logo */}
             <Link href="/" className="flex items-center gap-3 group">
               <div className="relative w-20 h-20 overflow-hidden rounded-xl bg-white border border-slate-100 flex items-center justify-center p-1 group-hover:rotate-[10deg] transition-transform duration-500">
@@ -213,23 +213,23 @@ export default function Navbar() {
                 />
               </div>
               <div className="flex flex-col">
-                <span className="text-2xl font-black text-slate-900 leading-none tracking-tight">
+                <span className="text-3xl font-bold text-slate-900 leading-none">
                   سكنو
                 </span>
-                <span className="text-[10px] font-black text-slate-400 tracking-widest mt-0.5">
+                <span className="text-sm font-semibold text-slate-600 mt-1">
                   SAKANNU
                 </span>
               </div>
             </Link>
 
             {/* Center Links (Desktop) */}
-            <div className="hidden md:flex items-center bg-white/50 border border-slate-200 px-6 py-3 rounded-full backdrop-blur-md">
-              <div className="flex items-center gap-6 lg:gap-10">
+            <div className="hidden md:flex items-center bg-white border border-border px-6 py-3 rounded-full">
+              <div className="flex items-center gap-6 lg:gap-8">
                 {navLinks.map((link) => (
                   <Link
                     key={link.name}
                     href={link.href}
-                    className="text-sm font-black text-slate-500 hover:text-primary transition-all hover:scale-105"
+                    className="text-base font-bold text-slate-800 hover:text-primary transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -244,21 +244,21 @@ export default function Navbar() {
                   {isAdmin ? (
                     <Link
                       href="/admin"
-                      className="text-slate-600 hover:text-primary font-bold transition-all text-sm animate-in fade-in"
+                      className="text-slate-800 hover:text-primary font-bold transition-colors text-base"
                     >
                       الإدارة
                     </Link>
                   ) : (
                     <Link
                       href="/owner/dashboard"
-                      className="text-slate-600 hover:text-primary font-bold transition-all text-sm animate-in fade-in"
+                      className="text-slate-800 hover:text-primary font-bold transition-colors text-base"
                     >
                       لوحة المالك
                     </Link>
                   )}
                   <button
                     onClick={handleLogout}
-                    className="text-slate-400 hover:text-red-500 font-bold transition-all text-sm"
+                    className="text-slate-800 hover:text-danger font-bold transition-colors text-base"
                   >
                     تسجيل الخروج
                   </button>
@@ -267,7 +267,7 @@ export default function Navbar() {
                 <div className="flex items-center gap-6 border-l border-slate-200 pl-6 h-8">
                   <Link
                     href="/owner/login"
-                    className="text-slate-600 hover:text-primary font-bold transition-all text-sm"
+                    className="text-slate-800 hover:text-primary font-bold transition-colors text-base"
                   >
                     دخول الملاك
                   </Link>
@@ -278,7 +278,7 @@ export default function Navbar() {
                   setModalMode("rent");
                   setIsOwnerModalOpen(true);
                 }}
-                className="text-slate-600 hover:text-primary font-bold transition-colors underline-offset-8 hover:underline decoration-primary/30 whitespace-nowrap"
+                className="text-lg text-slate-900 hover:text-primary font-bold transition-colors underline-offset-8 hover:underline decoration-primary/30 whitespace-nowrap"
               >
                 عرض عقارك للطلاب
               </button>
@@ -287,7 +287,7 @@ export default function Navbar() {
                   setModalMode("sale");
                   setIsOwnerModalOpen(true);
                 }}
-                className="text-slate-600 hover:text-primary font-bold transition-colors underline-offset-8 hover:underline decoration-primary/30 whitespace-nowrap"
+                className="text-lg text-slate-900 hover:text-primary font-bold transition-colors underline-offset-8 hover:underline decoration-primary/30 whitespace-nowrap"
               >
                 عرض سكنك للبيع
               </button>

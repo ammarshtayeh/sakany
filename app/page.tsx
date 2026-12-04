@@ -180,7 +180,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.6 }}
                 viewport={{ once: true }}
-                className="text-lg text-slate-600 mb-10 max-w-2xl mx-auto lg:mr-0 leading-relaxed font-bold"
+                className="text-xl text-slate-700 mb-10 max-w-2xl mx-auto lg:mr-0 leading-relaxed font-medium"
               >
                 سكنو منصة فلسطينية للسكن الطلابي، واستئجار الشقق، وبيع العقارات
                 في مدن فلسطين. تصفّح حسب المدينة والجامعة وتواصل مع المعلن مباشرة.
@@ -194,14 +194,14 @@ export default function Home() {
               >
                 <Link
                   href="/students"
-                  className="bg-premium-gradient text-white px-8 py-4 rounded-xl text-lg font-black shadow-2xl shadow-primary/20 hover:-translate-y-1 transition-all flex items-center justify-center gap-2"
+                  className="bg-primary text-white px-8 py-5 rounded-2xl text-xl font-bold shadow-lg shadow-primary/20 hover:bg-primary-700 transition-colors flex items-center justify-center gap-2"
                 >
                   تصفح السكنات المتاحة
                   <ArrowRight size={20} />
                 </Link>
                 <button
                   onClick={() => setIsOwnerModalOpen(true)}
-                  className="bg-white border border-slate-200 text-slate-700 px-8 py-4 rounded-xl text-lg font-black hover:bg-slate-50 transition-colors flex items-center justify-center gap-2 shadow-sm"
+                  className="bg-white border-2 border-slate-300 text-slate-900 px-8 py-5 rounded-2xl text-xl font-bold hover:border-primary hover:text-primary transition-colors flex items-center justify-center gap-2"
                 >
                   عرض سكنك الآن
                   <Phone size={20} />

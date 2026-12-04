@@ -1,48 +1,48 @@
-@import url("https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 @variant dark (.dark &);
 
 
 :root {
-  --background-val: #f3f6f7;
-  --foreground-val: #102027;
-  --muted-val: #5c6d76;
+  --background-val: #f7f4ef;
+  --foreground-val: #1c1917;
+  --muted-val: #44403c;
   --card-val: #ffffff;
-  --border-val: #d7e2e7;
-  --success-val: #157a45;
-  --warning-val: #b86a09;
-  --danger-val: #c13b3b;
+  --border-val: #e4ddd2;
+  --success-val: #166534;
+  --warning-val: #92400e;
+  --danger-val: #9f1239;
 
   --glass-bg: rgba(255, 255, 255, 0.7);
   --glass-border: rgba(0, 0, 0, 0.05);
   --glass-card-bg: rgba(255, 255, 255, 0.8);
   --glass-card-border: rgba(255, 255, 255, 0.3);
 
-  --primary-val: #14667c;
-  --primary-50-val: #eef7f9;
-  --primary-100-val: #d5eef4;
-  --primary-200-val: #aedcea;
-  --primary-300-val: #78c3d6;
-  --primary-400-val: #3ea3bb;
-  --primary-500-val: #14667c;
-  --primary-600-val: #0f5264;
-  --primary-700-val: #114656;
-  --primary-800-val: #123a47;
-  --primary-900-val: #102f3a;
+  --primary-val: #1e3a5f;
+  --primary-50-val: #f4f7fb;
+  --primary-100-val: #e4ebf5;
+  --primary-200-val: #c5d4e8;
+  --primary-300-val: #93b0d4;
+  --primary-400-val: #3d5f86;
+  --primary-500-val: #1e3a5f;
+  --primary-600-val: #18324f;
+  --primary-700-val: #12263c;
+  --primary-800-val: #0e1d2e;
+  --primary-900-val: #0a1420;
 
-  --accent-val: #8f5414;
+  --accent-val: #9a3412;
   --accent-50-val: #fdf7ef;
   --accent-100-val: #f8ead4;
   --accent-200-val: #f0d4a8;
   --accent-300-val: #e4b56d;
   --accent-400-val: #d49645;
-  --accent-500-val: #8f5414;
+  --accent-500-val: #9a3412;
   --accent-600-val: #734410;
   --accent-700-val: #5c360e;
 }
 
 .theme-pink {
-  --primary-val: #be185d;
+  --primary-val: #9d174d;
   --primary-50-val: #fdf2f8;
   --primary-100-val: #fce7f3;
   --primary-200-val: #fbcfe8;
@@ -66,21 +66,21 @@
 }
 
 .dark {
-  --background-val: #0b1418;
-  --foreground-val: #eef5f7;
-  --muted-val: #a9bcc4;
-  --card-val: #122027;
-  --border-val: #23404a;
-  --success-val: #3dbe7a;
-  --warning-val: #e3a652;
-  --danger-val: #f07171;
+  --background-val: #161310;
+  --foreground-val: #faf7f2;
+  --muted-val: #e7e0d6;
+  --card-val: #221e1a;
+  --border-val: #3f3832;
+  --success-val: #4ade80;
+  --warning-val: #fdba74;
+  --danger-val: #fda4af;
 
   --glass-bg: rgba(13, 26, 32, 0.7);
   --glass-border: rgba(255, 255, 255, 0.05);
   --glass-card-bg: rgba(13, 26, 32, 0.8);
   --glass-card-border: rgba(255, 255, 255, 0.1);
 
-  --primary-val: #4ea8be;
+  --primary-val: #1d4ed8;
   --primary-50-val: #0a171d;
   --primary-100-val: #0f232b;
   --primary-200-val: #14323e;
@@ -114,7 +114,7 @@
   --glass-card-bg: rgba(26, 13, 21, 0.8);
   --glass-card-border: rgba(255, 255, 255, 0.1);
 
-  --primary-val: #f472b6;
+  --primary-val: #9d174d;
   --primary-50-val: #1c0b13;
   --primary-100-val: #2b0e1e;
   --primary-200-val: #3c1228;
@@ -165,27 +165,33 @@
   --color-warning: var(--warning-val);
   --color-danger: var(--danger-val);
 
-  --font-almarai: "Almarai", sans-serif;
+  --font-almarai: "IBM Plex Sans Arabic", sans-serif;
 
   --radius-custom: 1.5rem;
 }
 
 @layer base {
+  html {
+    font-size: 18px;
+  }
+
   body {
     background-color: var(--color-background);
-    background-image:
-      radial-gradient(900px 420px at 100% -10%, color-mix(in srgb, var(--primary-val) 10%, transparent), transparent 62%),
-      radial-gradient(720px 360px at 0% 0%, color-mix(in srgb, var(--accent-val) 8%, transparent), transparent 58%);
     color: var(--color-foreground);
     font-family: var(--font-almarai);
+    font-weight: 500;
+    line-height: 1.75;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  input,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
   select,
   textarea {
     color: var(--foreground-val);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    min-height: 3.25rem;
   }
 
   input:focus,
@@ -211,21 +217,15 @@
   }
 
   .text-gradient {
-    background-image: linear-gradient(
-      135deg,
-      var(--color-primary) 0%,
-      var(--color-primary-800) 50%,
-      var(--color-primary-900) 100%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--color-primary);
+    background-image: none;
   }
 
   .bg-premium-gradient {
-    background-image: linear-gradient(135deg, var(--color-primary-400) 0%, var(--color-primary) 55%, var(--color-primary-700) 100%);
+    background-color: var(--color-primary);
+    background-image: none;
     color: white;
-    box-shadow: 0 12px 28px -12px color-mix(in srgb, var(--primary-val) 65%, transparent);
+    box-shadow: 0 12px 28px -16px color-mix(in srgb, var(--primary-val) 70%, transparent);
   }
 
   .bg-accent-gradient {
@@ -278,7 +278,7 @@
     padding-top: 1rem;
     padding-bottom: 1rem;
     border-radius: var(--radius-custom);
-    font-weight: 900;
+    font-weight: 700;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     display: inline-flex;
     align-items: center;
@@ -343,9 +343,60 @@
   animation: pulse-slow 20s ease-in-out infinite reverse;
 }
 
-/* Ensuring font is everywhere */
 * {
-  font-family: "Almarai", sans-serif !important;
+  font-family: "IBM Plex Sans Arabic", sans-serif !important;
+}
+
+html {
+  font-size: 18px;
+}
+
+.font-black,
+.font-extrabold {
+  font-weight: 700 !important;
+}
+
+.tracking-widest,
+.tracking-wider,
+.tracking-tight,
+.tracking-tighter {
+  letter-spacing: 0 !important;
+}
+
+.text-xs {
+  font-size: 1rem !important;
+  line-height: 1.55 !important;
+}
+
+.text-sm {
+  font-size: 1.0625rem !important;
+  line-height: 1.65 !important;
+}
+
+[class*="text-[8px]"],
+[class*="text-[9px]"],
+[class*="text-[10px]"] {
+  font-size: 1rem !important;
+  line-height: 1.5 !important;
+  letter-spacing: 0 !important;
+}
+
+.text-slate-400 {
+  color: #44403c !important;
+}
+
+.text-slate-500 {
+  color: #3f3a36 !important;
+}
+
+.text-slate-600 {
+  color: #292524 !important;
+}
+
+.dark .text-slate-400,
+.dark .text-slate-500,
+.dark .text-slate-600 {
+  color: #f5f0e8 !important;
 }
 
 /* Leaflet Map Styles */

@@ -99,15 +99,15 @@ export default function ListingCard({ listing }: ListingCardProps) {
 
           <div className="absolute top-4 right-4 flex gap-2">
             <span
-              className={`px-4 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest backdrop-blur-md border border-white/20 ${
+              className={`px-4 py-2 rounded-xl text-sm font-bold border ${
                 isStudentesses
-                  ? "bg-pink-600/90 text-white"
-                  : "bg-primary/90 text-white"
+                  ? "bg-primary text-white"
+                  : "bg-primary text-white"
               }`}
             >
               {badgeLabel}
             </span>
-            <span className="px-4 py-1.5 bg-white/90 border border-white rounded-xl text-[10px] font-black text-slate-900">
+            <span className="px-4 py-2 bg-white border border-white rounded-xl text-sm font-bold text-slate-900">
               {listing.status === "available" ? "متاح" : "محجوز"}
             </span>
           </div>
@@ -115,7 +115,7 @@ export default function ListingCard({ listing }: ListingCardProps) {
           {/* Favorite button */}
           <button
             onClick={toggleFavorite}
-            className={`absolute top-4 left-4 w-10 h-10 flex items-center justify-center rounded-xl backdrop-blur-md border transition-all duration-300 ${
+            className={`absolute top-4 left-4 w-12 h-12 flex items-center justify-center rounded-2xl border transition-colors ${
               isFavorite
                 ? "bg-red-500/90 border-red-400/50 text-white scale-110"
                 : "bg-white/20 border-white/20 text-white hover:bg-red-500/70 hover:border-red-400/50"
@@ -167,7 +167,7 @@ export default function ListingCard({ listing }: ListingCardProps) {
             </div>
           )}
 
-          <h3 className="text-lg md:text-xl font-black text-slate-900 dark:text-foreground mb-4 line-clamp-1 group-hover:text-primary transition-colors">
+          <h3 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-foreground mb-4 line-clamp-2 group-hover:text-primary transition-colors">
             {listing.title}
           </h3>
 
@@ -208,10 +208,10 @@ export default function ListingCard({ listing }: ListingCardProps) {
 
           <div className="flex items-center justify-between">
             <div className="flex flex-col">
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold">
+              <span className="text-sm text-slate-600 dark:text-slate-300 font-semibold">
                 {propertyType === "property_sale" ? "سعر البيع" : "السعر الشهري"}
               </span>
-              <span className="text-xl md:text-2xl font-black text-slate-900 dark:text-foreground">
+              <span className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-foreground">
                 {listing.price}{" "}
                 <span className="text-xs text-primary font-bold">₪</span>
               </span>
