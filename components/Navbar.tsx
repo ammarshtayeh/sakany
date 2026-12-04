@@ -386,7 +386,6 @@ export default function Navbar() {
               </button>
             </div>
           </div>
-        </div>
       </nav>
 
       {/* Mobile Menu Overlay & Drawer (Moved outside nav for proper visibility) */}
