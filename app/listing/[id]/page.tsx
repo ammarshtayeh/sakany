@@ -179,7 +179,7 @@ export default function ListingDetails({
     return (
       <div className="min-h-screen bg-background pb-20 text-slate-900">
         <Navbar />
-        <main className="pt-32 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center min-h-[50vh]">
+        <main className="pt-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center min-h-[50vh]">
           <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mb-6"></div>
           <p className="text-xl font-black text-slate-500">جاري تحميل تفاصيل السكن...</p>
         </main>
@@ -266,7 +266,7 @@ export default function ListingDetails({
         </div>
       )}
 
-      <main className="pt-32 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <main className="pt-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-16">
           {/* Image Gallery */}
           <motion.div

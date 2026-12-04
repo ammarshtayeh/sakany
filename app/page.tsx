@@ -310,7 +310,7 @@ export default function Home() {
       )}
 
       {/* Categories Section */}
-      <section id="categories" className="py-20 lg:py-32 bg-slate-50">
+      <section id="categories" className="py-14 lg:py-20 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16 lg:mb-20">
             <h2 className="text-4xl lg:text-6xl font-black mb-6 text-slate-900 tracking-tight">
@@ -559,7 +559,7 @@ export default function Home() {
       </section>
 
       {/* How it Works Section */}
-      <section className="py-32 bg-white">
+      <section className="py-16 md:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-20">
             <h2 className="text-4xl lg:text-5xl font-black text-slate-900 mb-6">
@@ -611,7 +611,7 @@ export default function Home() {
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-32 bg-slate-50 relative overflow-hidden">
+      <section className="py-16 md:py-20 bg-slate-50 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 relative z-10">
           <div className="text-center mb-20">
             <h2 className="text-4xl lg:text-5xl font-black text-slate-900 mb-6">
@@ -669,7 +669,7 @@ export default function Home() {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-32 bg-white">
+      <section className="py-16 md:py-20 bg-white">
         <div className="max-w-3xl mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-3xl lg:text-4xl font-black text-slate-900 mb-4 italic">
@@ -713,7 +713,7 @@ export default function Home() {
       </section>
 
       {/* Property Owner Section */}
-      <section id="owner-contact" className="py-32 relative overflow-hidden">
+      <section id="owner-contact" className="py-16 md:py-20 relative overflow-hidden">
         <div className="absolute inset-0 bg-primary/5 -skew-y-3 origin-right"></div>
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 relative z-10">
           <div className="bg-white border border-slate-200 rounded-[4rem] p-10 md:p-20 shadow-xl overflow-hidden relative group">
@@ -808,9 +808,9 @@ export default function Home() {
       <PartnersStrip />
 
       {/* Footer */}
-      <footer className="bg-white py-24 border-t border-slate-200">
+      <footer className="bg-white py-12 border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-4 gap-16 mb-20">
+          <div className="grid md:grid-cols-4 gap-10 mb-12">
             <div className="col-span-2">
               <div className="flex items-center gap-3 mb-8">
                 <div className="relative w-20 h-20 overflow-hidden rounded-2xl bg-white border border-slate-100 shadow-sm flex items-center justify-center p-1">

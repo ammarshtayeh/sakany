@@ -179,7 +179,7 @@ export default function ListingBrowser({
       className={`min-h-screen bg-background text-foreground ${accent === "pink" ? "theme-pink" : ""}`}
     >
       <Navbar />
-      <main className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <main className="pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-end gap-10 mb-12">
           <div>
             <div className="flex items-center gap-3 text-primary font-black mb-4">
