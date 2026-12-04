@@ -598,36 +598,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-6 bg-slate-900 overflow-hidden relative">
-        <div className="absolute top-0 left-0 w-full h-full opacity-10">
-          <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary blur-[120px] rounded-full"></div>
-          <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-accent blur-[120px] rounded-full"></div>
-        </div>
-        <div className="max-w-7xl mx-auto px-4 relative z-10">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-            {[
-              { label: "طالب يبحث عن سكن", value: "2,500+", icon: Users },
-              { label: "سكن موثق", value: "180+", icon: ShieldCheck },
-              { label: "منطقة في نابلس", value: "12", icon: MapPin },
-              { label: "نسبة رضا الطلاب", value: "98%", icon: GraduationCap },
-            ].map((stat, idx) => (
-              <div key={idx} className="text-center group">
-                <div className="inline-flex p-3 rounded-2xl bg-white/5 border border-white/10 mb-3 group-hover:scale-110 transition-transform">
-                  <stat.icon className="text-primary w-8 h-8" />
-                </div>
-                <div className="text-4xl md:text-5xl font-black text-white mb-2 italic">
-                  {stat.value}
-                </div>
-                <div className="text-slate-400 font-bold text-sm uppercase tracking-wide">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* How it Works Section */}
       <section className="py-6 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
