@@ -88,7 +88,7 @@ export default function ListingCard({ listing }: ListingCardProps) {
       }`}
     >
       <Link href={`/listing/${listing.id}`}>
-        <div className="relative h-64 overflow-hidden">
+        <div className="relative h-44 overflow-hidden">
           <Image
             src={listing.image}
             alt={listing.title}
@@ -148,7 +148,7 @@ export default function ListingCard({ listing }: ListingCardProps) {
           </div>
         </div>
 
-        <div className="p-6 md:p-8">
+        <div className="p-4">
           <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-[10px] md:text-xs font-bold mb-3">
             <MapPin size={14} className="text-primary" />
             <span className="line-clamp-1">{listing.location}</span>
@@ -171,7 +171,7 @@ export default function ListingCard({ listing }: ListingCardProps) {
             {listing.title}
           </h3>
 
-          <div className="flex items-center justify-between mb-6 pb-6 border-b border-slate-100 dark:border-border">
+          <div className="flex items-center justify-between mb-3 pb-3 border-b border-slate-100 dark:border-border">
             <div className="flex gap-3 md:gap-4">
               {listing.beds && (
                 <div className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">

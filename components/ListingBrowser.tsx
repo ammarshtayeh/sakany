@@ -179,14 +179,14 @@ export default function ListingBrowser({
       className={`min-h-screen bg-background text-foreground ${accent === "pink" ? "theme-pink" : ""}`}
     >
       <Navbar />
-      <main className="pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-end gap-10 mb-12">
+      <main className="pt-20 pb-8 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div className="flex flex-col md:flex-row justify-between items-end gap-6 mb-6">
           <div>
             <div className="flex items-center gap-3 text-primary font-black mb-4">
               <Compass size={24} />
               <span className="text-sm font-black">{eyebrow}</span>
             </div>
-            <h1 className="text-4xl md:text-6xl font-black text-slate-900 dark:text-foreground leading-tight">
+            <h1 className="text-3xl md:text-4xl font-black text-slate-900 dark:text-foreground leading-tight">
               {title}
             </h1>
             <p className="text-slate-600 dark:text-slate-400 max-w-xl text-lg mt-4 font-bold leading-relaxed">

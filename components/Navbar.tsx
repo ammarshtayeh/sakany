@@ -195,17 +195,15 @@ export default function Navbar() {
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ease-in-out ${
-          scrolled
-            ? "top-4 mx-auto w-[94%] max-w-7xl rounded-3xl bg-white/90 backdrop-blur-xl border border-white py-2 shadow-[0_16px_40px_-24px_rgba(16,32,39,0.45)]"
-            : "top-0 w-full bg-white/0 backdrop-blur-none py-6"
+        className={`fixed z-50 transition-all duration-300 left-0 right-0 top-0 border-b border-border bg-white/95 px-3 py-1 backdrop-blur-xl md:left-1/2 md:right-auto md:top-3 md:w-max md:max-w-[calc(100%-1.5rem)] md:-translate-x-1/2 md:rounded-full md:border md:px-2 md:py-1 md:shadow-sm ${
+          scrolled ? "md:shadow-md" : ""
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
-          <div className="flex justify-between items-center h-20">
+        <div className="mx-auto max-w-7xl md:max-w-none">
+          <div className="flex h-12 items-center justify-between gap-2 md:h-auto md:justify-start md:gap-2">
             {/* Right Side: Logo */}
             <Link href="/" className="flex items-center gap-3 group">
-              <div className="relative w-20 h-20 overflow-hidden rounded-xl bg-white border border-slate-100 flex items-center justify-center p-1 group-hover:rotate-[10deg] transition-transform duration-500">
+              <div className="relative w-9 h-9 overflow-hidden rounded-lg bg-white border border-slate-100 flex items-center justify-center p-0.5 group-hover:rotate-[10deg] transition-transform duration-500">
                 <Image
                   src="/logo.png"
                   alt="لوجو سكنو"
@@ -215,23 +213,23 @@ export default function Navbar() {
                 />
               </div>
               <div className="flex flex-col">
-                <span className="text-3xl font-bold text-slate-900 leading-none">
+                <span className="text-base font-bold text-slate-900 leading-none">
                   سكنو
                 </span>
-                <span className="text-sm font-semibold text-slate-600 mt-1">
+                <span className="text-xs font-semibold text-slate-600 mt-0.5">
                   SAKANNU
                 </span>
               </div>
             </Link>
 
             {/* Center Links (Desktop) */}
-            <div className="hidden md:flex items-center bg-white border border-border px-6 py-3 rounded-full">
-              <div className="flex items-center gap-6 lg:gap-8">
+            <div className="hidden md:flex items-center px-1">
+              <div className="flex items-center gap-2.5">
                 {navLinks.map((link) => (
                   <Link
                     key={link.name}
                     href={link.href}
-                    className="text-base font-bold text-slate-800 hover:text-primary transition-colors"
+                    className="text-sm font-bold text-slate-800 hover:text-primary transition-colors whitespace-nowrap"
                   >
                     {link.name}
                   </Link>
@@ -240,36 +238,36 @@ export default function Navbar() {
             </div>
 
             {/* Left Side: Actions */}
-            <div className="hidden md:flex items-center gap-4 lg:gap-8">
+            <div className="hidden md:flex items-center gap-2">
               {currentUser ? (
-                <div className="flex items-center gap-6 border-l border-slate-200 pl-6 h-8">
+                <div className="flex items-center gap-2 border-l border-slate-200 pl-2 h-8">
                   {isAdmin ? (
                     <Link
                       href="/admin"
-                      className="text-slate-800 hover:text-primary font-bold transition-colors text-base"
+                      className="text-slate-800 hover:text-primary font-bold transition-colors text-sm whitespace-nowrap"
                     >
                       الإدارة
                     </Link>
                   ) : (
                     <Link
                       href="/owner/dashboard"
-                      className="text-slate-800 hover:text-primary font-bold transition-colors text-base"
+                      className="text-slate-800 hover:text-primary font-bold transition-colors text-sm whitespace-nowrap"
                     >
                       لوحة المالك
                     </Link>
                   )}
                   <button
                     onClick={handleLogout}
-                    className="text-slate-800 hover:text-danger font-bold transition-colors text-base"
+                    className="text-slate-800 hover:text-danger font-bold transition-colors text-sm whitespace-nowrap"
                   >
                     تسجيل الخروج
                   </button>
                 </div>
               ) : (
-                <div className="flex items-center gap-6 border-l border-slate-200 pl-6 h-8">
+                <div className="flex items-center gap-2 border-l border-slate-200 pl-2 h-8">
                   <Link
                     href="/owner/login"
-                    className="text-slate-800 hover:text-primary font-bold transition-colors text-base"
+                    className="text-slate-800 hover:text-primary font-bold transition-colors text-sm whitespace-nowrap"
                   >
                     دخول الملاك
                   </Link>
@@ -280,7 +278,7 @@ export default function Navbar() {
                   setModalMode("rent");
                   setIsOwnerModalOpen(true);
                 }}
-                className="text-lg text-slate-900 hover:text-primary font-bold transition-colors underline-offset-8 hover:underline decoration-primary/30 whitespace-nowrap"
+                className="text-sm text-slate-900 hover:text-primary font-bold transition-colors whitespace-nowrap"
               >
                 عرض عقارك للطلاب
               </button>
@@ -289,7 +287,7 @@ export default function Navbar() {
                   setModalMode("sale");
                   setIsOwnerModalOpen(true);
                 }}
-                className="text-lg text-slate-900 hover:text-primary font-bold transition-colors underline-offset-8 hover:underline decoration-primary/30 whitespace-nowrap"
+                className="text-sm text-slate-900 hover:text-primary font-bold transition-colors whitespace-nowrap"
               >
                 عرض سكنك للبيع
               </button>
@@ -304,15 +302,15 @@ export default function Navbar() {
               )}
               <button
                 onClick={toggleTheme}
-                className="w-12 h-12 flex items-center justify-center rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-primary hover:border-primary/50 dark:hover:border-primary/50 transition-all shadow-sm cursor-pointer"
+                className="w-8 h-8 flex items-center justify-center rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-primary hover:border-primary/50 dark:hover:border-primary/50 transition-all cursor-pointer"
               >
                 {isDark ? <Sun size={20} /> : <Moon size={20} />}
               </button>
               <a
                 href="tel:+97059537190"
-                className="w-12 h-12 flex items-center justify-center rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-primary hover:border-primary/50 dark:hover:border-primary/50 transition-all shadow-sm"
+                className="w-8 h-8 flex items-center justify-center rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-primary hover:border-primary/50 dark:hover:border-primary/50 transition-all"
               >
-                <Phone size={20} />
+                <Phone size={16} />
               </a>
             </div>
 

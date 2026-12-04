@@ -172,7 +172,7 @@
 
 @layer base {
   html {
-    font-size: 16px;
+    font-size: 14px;
   }
 
   body {
@@ -180,7 +180,7 @@
     color: var(--color-foreground);
     font-family: var(--font-almarai);
     font-weight: 500;
-    line-height: 1.65;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -189,9 +189,9 @@
   select,
   textarea {
     color: var(--foreground-val);
-    font-size: 1.125rem;
-    line-height: 1.6;
-    min-height: 3.25rem;
+    font-size: 1rem;
+    line-height: 1.45;
+    min-height: 2.75rem;
   }
 
   input:focus,
@@ -348,7 +348,13 @@
 }
 
 html {
-  font-size: 16px;
+  font-size: 14px;
+}
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 12px;
+  }
 }
 
 .max-w-7xl {
@@ -368,20 +374,20 @@ html {
 }
 
 .text-xs {
-  font-size: 1rem !important;
-  line-height: 1.55 !important;
+  font-size: 0.8125rem !important;
+  line-height: 1.4 !important;
 }
 
 .text-sm {
-  font-size: 1.0625rem !important;
-  line-height: 1.65 !important;
+  font-size: 0.9375rem !important;
+  line-height: 1.45 !important;
 }
 
 [class*="text-[8px]"],
 [class*="text-[9px]"],
 [class*="text-[10px]"] {
-  font-size: 1rem !important;
-  line-height: 1.5 !important;
+  font-size: 0.75rem !important;
+  line-height: 1.35 !important;
   letter-spacing: 0 !important;
 }
 
@@ -436,8 +442,29 @@ html {
   background-color: #221e1a !important;
 }
 
-.dark .bg-white:has(img) {
+.dark nav .bg-white:has(img),
+.dark footer .w-20.bg-white:has(img) {
   background-color: #ffffff !important;
+}
+
+.dark footer,
+.dark #categories {
+  color: #faf6f0;
+}
+
+.dark footer :is(h4, p, a, li, span),
+.dark #categories :is(h2, h3, p, a) {
+  color: #faf6f0 !important;
+}
+
+.dark footer svg,
+.dark #categories svg {
+  color: #f3e6d4 !important;
+}
+
+.dark footer a:hover,
+.dark #categories a:hover {
+  color: #ffffff !important;
 }
 
 .dark .border-slate-100,
