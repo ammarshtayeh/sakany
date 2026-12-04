@@ -7,12 +7,10 @@ import {
   Menu,
   X,
   Phone,
-  Globe,
   Download,
   Home,
   LayoutDashboard,
   Settings,
-  Store,
   Sun,
   Moon,
 } from "lucide-react";
@@ -184,16 +182,14 @@ export default function Navbar() {
   const studentLinks = [
     { name: "سكن شباب", href: "/students" },
     { name: "سكن طالبات", href: "/studentesses" },
+    { name: "شريك سكن", href: "/roommate" },
+    { name: "خدمات حول سكن الطلاب", href: "/nearby-services" },
   ];
   const propertyLinks = [
-    { name: "مكاتب", href: "/offices" },
-    { name: "مستودعات", href: "/warehouses" },
     { name: "شقق للإيجار", href: "/rentals" },
     { name: "عقارات للبيع", href: "/sales" },
-  ];
-  const restLinks = [
-    { name: "شريك سكن", href: "/roommate" },
-    { name: "الخدمات القريبة", href: "/nearby-services" },
+    { name: "مكاتب", href: "/offices" },
+    { name: "مستودعات", href: "/warehouses" },
   ];
 
   return (
@@ -236,11 +232,11 @@ export default function Navbar() {
                   type="button"
                   className="flex items-center gap-1 rounded-lg px-2.5 py-2 text-sm font-bold text-slate-800 hover:bg-primary/5 hover:text-primary"
                 >
-                  سكنات طلابية
+                  سكن طلابي
                   <ChevronDown size={14} className="transition-transform group-hover:rotate-180" />
                 </button>
                 <div className="invisible absolute right-0 top-full z-50 pt-1 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                  <div className="min-w-44 rounded-xl border border-border bg-white p-1 shadow-lg">
+                  <div className="min-w-52 rounded-xl border border-border bg-white p-1 shadow-lg">
                     {studentLinks.map((link) => (
                       <Link
                         key={link.href}
@@ -275,15 +271,6 @@ export default function Navbar() {
                   </div>
                 </div>
               </div>
-              {restLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="rounded-lg px-2.5 py-2 text-sm font-bold text-slate-800 hover:bg-primary/5 hover:text-primary"
-                >
-                  {link.name}
-                </Link>
-              ))}
             </div>
 
             <div className="ms-auto hidden shrink-0 items-center gap-1.5 lg:flex">
@@ -311,34 +298,46 @@ export default function Navbar() {
                     تسجيل الخروج
                   </button>
                 </div>
-              ) : (
-                <div className="flex items-center gap-2 border-l border-slate-200 pl-2 h-8">
-                  <Link
-                    href="/owner/login"
-                    className="text-slate-800 hover:text-primary font-bold transition-colors text-sm whitespace-nowrap"
-                  >
-                    دخول الملاك
-                  </Link>
+              ) : null}
+              <div className="group relative">
+                <button
+                  type="button"
+                  className="flex items-center gap-1 rounded-lg bg-primary px-3 py-2 text-sm font-bold text-white"
+                >
+                  لأصحاب العقارات
+                  <ChevronDown size={14} className="transition-transform group-hover:rotate-180" />
+                </button>
+                <div className="invisible absolute left-0 top-full z-50 pt-1 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                  <div className="min-w-48 rounded-xl border border-border bg-white p-1 text-right shadow-lg">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setModalMode("rent");
+                        setIsOwnerModalOpen(true);
+                      }}
+                      className="block w-full rounded-lg px-3 py-2 text-right text-sm font-bold text-slate-800 hover:bg-primary/5 hover:text-primary"
+                    >
+                      عرض عقار للطلاب
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setModalMode("sale");
+                        setIsOwnerModalOpen(true);
+                      }}
+                      className="block w-full rounded-lg px-3 py-2 text-right text-sm font-bold text-slate-800 hover:bg-primary/5 hover:text-primary"
+                    >
+                      عرض عقار للبيع
+                    </button>
+                    <Link
+                      href={currentUser ? (isAdmin ? "/admin" : "/owner/dashboard") : "/owner/login"}
+                      className="block rounded-lg px-3 py-2 text-sm font-bold text-slate-800 hover:bg-primary/5 hover:text-primary"
+                    >
+                      {currentUser ? (isAdmin ? "الإدارة" : "لوحة المالك") : "دخول الملاك"}
+                    </Link>
+                  </div>
                 </div>
-              )}
-              <button
-                onClick={() => {
-                  setModalMode("rent");
-                  setIsOwnerModalOpen(true);
-                }}
-                className="text-sm text-slate-900 hover:text-primary font-bold transition-colors whitespace-nowrap"
-              >
-                عرض عقارك للطلاب
-              </button>
-              <button
-                onClick={() => {
-                  setModalMode("sale");
-                  setIsOwnerModalOpen(true);
-                }}
-                className="text-sm text-slate-900 hover:text-primary font-bold transition-colors whitespace-nowrap"
-              >
-                عرض سكنك للبيع
-              </button>
+              </div>
               {deferredPrompt && (
                 <button
                   onClick={handleInstallClick}
@@ -443,7 +442,7 @@ export default function Navbar() {
                   className="flex w-full items-center justify-between rounded-xl p-3 text-slate-800 hover:bg-slate-50"
                 >
                   <ChevronDown size={16} className={mobileGroup === "students" ? "rotate-180" : ""} />
-                  <span className="text-base font-bold">سكنات طلابية</span>
+                  <span className="text-base font-bold">سكن طلابي</span>
                 </button>
                 {mobileGroup === "students" &&
                   studentLinks.map((link) => (
@@ -475,18 +474,6 @@ export default function Navbar() {
                       {link.name}
                     </Link>
                   ))}
-                {restLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setIsOpen(false)}
-                    className="flex items-center justify-between rounded-xl p-3 text-slate-800 hover:bg-slate-50"
-                  >
-                    {link.name === "شريك سكن" ? <Globe size={18} /> : <Store size={18} />}
-                    <span className="text-base font-bold">{link.name}</span>
-                  </Link>
-                ))}
-
                 {currentUser ? (
                   <div className="pt-4 border-t border-slate-50 mt-4 space-y-2">
                     {isAdmin ? (
@@ -577,7 +564,7 @@ export default function Navbar() {
                   }}
                   className="flex items-center justify-center w-full py-4 bg-primary text-white rounded-[1.5rem] font-black text-lg shadow-xl shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all"
                 >
-                  أضف سكنك للطلاب (إيجار)
+                  عرض عقار للطلاب
                 </button>
                 <button
                   onClick={() => {
@@ -587,7 +574,7 @@ export default function Navbar() {
                   }}
                   className="flex items-center justify-center w-full py-4 bg-white border-2 border-primary text-primary rounded-[1.5rem] font-black text-lg hover:bg-primary/5 active:scale-[0.98] transition-all"
                 >
-                  عرض سكنك للبيع
+                  عرض عقار للبيع
                 </button>
               </div>
             </motion.div>

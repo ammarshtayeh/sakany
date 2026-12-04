@@ -602,12 +602,12 @@ export default function ListingDetails({
         )}
       <section className="mt-10">
   <div className="flex justify-between items-end mb-4 px-1">
-    <h2 className="text-4xl font-black text-slate-900 mb-4">قريب منك</h2>
+    <h2 className="text-2xl font-bold text-slate-900">خدمات حول هذا السكن</h2>
   </div>
   {servicesLoading ? (
     <div className="flex flex-col items-center justify-center py-6">
       <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mb-4" />
-      <p className="text-slate-400 dark:text-slate-500 font-bold">جاري تحميل الخدمات القريبة...</p>
+      <p className="text-slate-400 dark:text-slate-500 font-bold">جاري تحميل الخدمات حول هذا السكن...</p>
     </div>
   ) : (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

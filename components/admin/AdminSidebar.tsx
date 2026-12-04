@@ -47,7 +47,7 @@ function getNavItems(
     },
     { id: "listings", label: "إدارة الوحدات", icon: HomeIcon },
     { id: "ads", label: "إدارة الإعلانات", icon: Megaphone },
-    { id: "nearby", label: "الخدمات القريبة", icon: Store },
+    { id: "nearby", label: "خدمات سكن الطلاب", icon: Store },
     {
       id: "business",
       label: "طلبات الأعمال",

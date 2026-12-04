@@ -21,7 +21,7 @@ const TIERS = [
     border: "border-slate-300 dark:border-slate-700",
     badge: "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300",
     features: [
-      "بطاقة في صفحة الخدمات القريبة",
+      "بطاقة في صفحة خدمات سكن الطلاب",
       "شارة شريك سكنو",
       "عرض رقم الهاتف وواتساب",
       "عرض الخصم الخاص بالطلاب",

@@ -18,6 +18,7 @@ export default function StudentsPage() {
       showUnitFilter
       showFeatureFilter
       emptyText="لا توجد سكنات معروضة حالياً تطابق بحثك"
+      showStudentGuide
     />
   );
 }

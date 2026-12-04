@@ -67,31 +67,30 @@ export default function NearbyServicesPage() {
       <div className="absolute top-40 left-0 w-[400px] h-[400px] bg-orange-500/5 rounded-full blur-[100px] pointer-events-none -z-10" />
 
       {/* Hero Section */}
-      <main className="flex-1 pt-32 pb-24 px-6 max-w-7xl mx-auto w-full">
-        <header className="text-center max-w-3xl mx-auto mb-16">
+      <main className="flex-1 pt-24 pb-10 px-4 sm:px-6 max-w-6xl mx-auto w-full">
+        <header className="text-right max-w-3xl mb-8">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
-            className="text-5xl md:text-6xl font-black text-slate-900 dark:text-foreground mb-6 leading-tight"
+            className="text-3xl font-bold text-slate-900 dark:text-foreground mb-3 leading-tight"
           >
-            الخدمات <span className="bg-gradient-to-l from-primary to-teal-400 bg-clip-text text-transparent">القريبة والمجاورة</span>
+            خدمات حول سكن الطلاب
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-slate-600 dark:text-slate-400 text-lg md:text-xl font-bold leading-relaxed"
+            className="text-slate-600 dark:text-slate-400 text-base font-semibold leading-relaxed"
           >
-            وفرنا لك دليلاً متكاملاً لأفضل المطاعم، المقاهي، السوبرماركت ومغاسل
-            الملابس المجاورة لجامعة النجاح وسكنك، مع عروض وخصومات حصرية خاصة
-            بالطلاب!
+            مطاعم ومقاهي وسوبرماركت ومغاسل حول سكن طلاب جامعة النجاح في نابلس،
+            مع عروض مخصصة للطلاب. هذه الخدمات مربوطة بسكن الطلاب، مش بكل إعلان عقاري.
           </motion.p>
         </header>
 
         {/* Category Tabs + Offers Filter */}
-        <section className="mb-12 flex flex-col items-center gap-4">
+        <section className="mb-6 flex flex-col items-start gap-3">
           <div className="flex bg-white/60 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 p-2 rounded-3xl backdrop-blur-md gap-2 shadow-sm shrink-0 overflow-x-auto pb-2 scrollbar-thin">
             {CATEGORIES.map((cat) => {
               const Icon = cat.icon;
@@ -100,7 +99,7 @@ export default function NearbyServicesPage() {
                 <button
                   key={cat.id}
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`flex items-center gap-3 px-6 py-4 rounded-2xl font-black text-sm transition-all duration-300 whitespace-nowrap ${
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl font-bold text-sm transition-all duration-300 whitespace-nowrap ${
                     isSelected
                       ? "bg-primary text-white shadow-xl shadow-primary/20"
                       : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800"
@@ -131,7 +130,7 @@ export default function NearbyServicesPage() {
         {isLoading ? (
           <div className="flex flex-col items-center justify-center py-32">
             <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mb-4"></div>
-            <p className="text-slate-400 dark:text-slate-500 font-bold">جاري تحميل الخدمات القريبة...</p>
+            <p className="text-slate-400 dark:text-slate-500 font-bold">جاري تحميل خدمات سكن الطلاب...</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

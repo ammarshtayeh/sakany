@@ -172,7 +172,7 @@
 
 @layer base {
   html {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   body {
@@ -348,18 +348,12 @@
 }
 
 html {
-  font-size: 14px;
-}
-
-@media (min-width: 1024px) {
-  html {
-    font-size: 12px;
-  }
+  font-size: 16px;
 }
 
 .max-w-7xl,
 .max-w-6xl {
-  max-width: 1180px;
+  max-width: 1120px;
 }
 
 .font-black,
@@ -444,6 +438,7 @@ html {
 }
 
 .dark nav .bg-white:has(img),
+.dark footer .w-12.bg-white:has(img),
 .dark footer .w-20.bg-white:has(img) {
   background-color: #ffffff !important;
 }

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Compass, Filter, Heart, Search, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Navbar from "@/components/Navbar";
+import StudentHousingGuide from "@/components/StudentHousingGuide";
 import ListingCard from "@/components/ListingCard";
 import type { Listing, PropertyType } from "@/data/mockData";
 import { cities, universities } from "@/data/locations";
@@ -21,6 +22,7 @@ type ListingBrowserProps = {
   showUnitFilter?: boolean;
   showFeatureFilter?: boolean;
   emptyText?: string;
+  showStudentGuide?: boolean;
 };
 
 const colleges = [
@@ -69,6 +71,7 @@ export default function ListingBrowser({
   showUnitFilter = false,
   showFeatureFilter = false,
   emptyText = "لا توجد نتائج تطابق بحثك",
+  showStudentGuide = false,
 }: ListingBrowserProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [isFilterOpen, setIsFilterOpen] = useState(false);
@@ -179,17 +182,17 @@ export default function ListingBrowser({
       className={`min-h-screen bg-background text-foreground ${accent === "pink" ? "theme-pink" : ""}`}
     >
       <Navbar />
-      <main className="pt-16 pb-6 px-4 sm:px-5 lg:px-6 max-w-6xl mx-auto">
+      <main className="pt-20 pb-8 px-4 sm:px-5 lg:px-6 max-w-6xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-end gap-4 mb-4">
           <div>
-            <div className="flex items-center gap-3 text-primary font-black mb-4">
+            <div className="flex items-center gap-2 text-primary font-bold mb-2">
               <Compass size={24} />
               <span className="text-sm font-black">{eyebrow}</span>
             </div>
-            <h1 className="text-3xl md:text-4xl font-black text-slate-900 dark:text-foreground leading-tight">
+            <h1 className="text-3xl font-bold text-slate-900 dark:text-foreground leading-tight">
               {title}
             </h1>
-            <p className="text-slate-600 dark:text-slate-400 max-w-xl text-lg mt-4 font-bold leading-relaxed">
+            <p className="text-slate-600 dark:text-slate-400 max-w-xl text-base mt-2 font-semibold leading-relaxed">
               {description}
             </p>
           </div>
@@ -402,6 +405,7 @@ export default function ListingBrowser({
           )}
         </div>
       </main>
+      {showStudentGuide ? <StudentHousingGuide /> : null}
     </div>
   );
 }

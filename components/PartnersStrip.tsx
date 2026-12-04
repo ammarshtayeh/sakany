@@ -47,7 +47,7 @@ export default function PartnersStrip() {
                 شركاؤنا المميزون
               </h3>
               <p className="text-slate-500 dark:text-slate-400 text-sm font-bold">
-                محلات ومطاعم موثوقة بالقرب من سكنك
+                محلات ومطاعم حول سكن الطلاب في نابلس
               </p>
             </div>
             <div className="w-12 h-12 bg-amber-50 dark:bg-amber-900/20 rounded-2xl flex items-center justify-center">
