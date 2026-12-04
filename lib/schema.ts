@@ -85,7 +85,7 @@ export function generateOrganizationSchema() {
     url: "https://sakannu.vercel.app",
     logo: "https://sakannu.vercel.app/logo.png",
     description:
-      "أول منصة فلسطينية متخصصة في توفير السكنات الطلابية الآمنة لطلاب جامعة النجاح الوطنية في نابلس",
+      "المنصة الفلسطينية للإعلانات العقارية: سكن طلابي، شقق للإيجار، وعقارات للبيع في مدن فلسطين",
     address: {
       "@type": "PostalAddress",
       addressLocality: "نابلس",
@@ -111,7 +111,7 @@ export function generateWebsiteSchema() {
     "@type": "WebSite",
     name: "سكّني",
     url: "https://sakany.vercel.app",
-    description: "منصة سكن طلاب جامعة النجاح الوطنية في نابلس",
+    description: "المنصة الفلسطينية للإعلانات العقارية",
     inLanguage: "ar",
     potentialAction: {
       "@type": "SearchAction",

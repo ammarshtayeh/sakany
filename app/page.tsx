@@ -162,7 +162,7 @@ export default function Home() {
                 className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 text-primary text-xs font-bold mb-6 border border-accent/20"
               >
                 <GraduationCap size={14} />
-                <span>المنصة المعتمدة لطلاب جامعة النجاح الوطنية - نابلس</span>
+                <span>المنصة الفلسطينية للإعلانات العقارية</span>
               </motion.div>
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
@@ -723,15 +723,15 @@ export default function Home() {
               <div>
                 <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-xs font-black mb-8 border border-primary/20">
                   <Building2 size={16} />
-                  <span>خاص بأصحاب العقارات في نابلس</span>
+                  <span>خاص بأصحاب العقارات في فلسطين</span>
                 </div>
                 <h2 className="text-3xl md:text-6xl font-black text-slate-900 mb-6 md:mb-8 leading-tight">
                   هل تملك عقاراً وتريد{" "}
                   <span className="text-gradient">تأجيره؟</span>
                 </h2>
                 <p className="text-slate-600 text-lg md:text-xl leading-relaxed mb-12 font-bold">
-                  انضم لأكبر منصة سكن طلابي في نابلس. نحن نربطك مباشرة بآلاف
-                  الطلاب من جامعة النجاح ونقوم بتسويق عقارك بأفضل صورة احترافية.
+                  انضم إلى المنصة الفلسطينية للإعلانات العقارية. نربطك بمن يبحث
+                  عن السكن أو الشراء في مدن فلسطين، ونسوّق عقارك بصورة واضحة.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-5">
                   <button
@@ -832,8 +832,8 @@ export default function Home() {
                 </div>
               </div>
               <p className="text-slate-500 max-w-sm mb-10 leading-relaxed text-lg">
-                منصة فلسطينية رائدة تهدف لتسهيل حياة الطلاب الدراسية في مدينة
-                نابلس من خلال توفير سكنات تليق بهم.
+                المنصة الفلسطينية للإعلانات العقارية. سكن طلابي، شقق للإيجار،
+                وعقارات للبيع في كل مدن فلسطين.
               </p>
               <div className="flex gap-4">
                 {[Instagram, Phone, Mail].map((Icon, idx) => (
@@ -850,39 +850,39 @@ export default function Home() {
 
             <div>
               <h4 className="font-bold mb-8 text-slate-900 uppercase tracking-wider">
-                جامعة النجاح
+                الأقسام
               </h4>
               <ul className="space-y-4">
                 <li>
                   <Link
-                    href="#"
+                    href="/students"
                     className="text-slate-500 hover:text-primary transition-colors font-bold"
                   >
-                    الحرم الجديد
+                    سكن طلاب
                   </Link>
                 </li>
                 <li>
                   <Link
-                    href="#"
+                    href="/studentesses"
                     className="text-slate-500 hover:text-primary transition-colors font-bold"
                   >
-                    الحرم القديم
+                    سكن طالبات
                   </Link>
                 </li>
                 <li>
                   <Link
-                    href="#"
+                    href="/rentals"
                     className="text-slate-500 hover:text-primary transition-colors font-bold"
                   >
-                    المجمع الطبي
+                    شقق للإيجار
                   </Link>
                 </li>
                 <li>
                   <Link
-                    href="#"
+                    href="/sales"
                     className="text-slate-500 hover:text-primary transition-colors font-bold"
                   >
-                    الأكاديمية
+                    عقارات للبيع
                   </Link>
                 </li>
               </ul>

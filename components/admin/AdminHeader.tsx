@@ -49,7 +49,7 @@ export default function AdminHeader({
         <div className="flex items-center gap-5">
           <div className="text-left md:text-right hidden sm:block">
             <p className="text-sm font-black text-slate-900">
-              أدمن جامعة النجاح
+              إدارة سكنو
             </p>
             <p className="text-[10px] text-slate-400 uppercase font-black tracking-tighter">
               Super Administrator
