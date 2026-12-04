@@ -320,7 +320,7 @@ export default function Home() {
               </span>
             </h2>
             <p className="text-slate-600 max-w-2xl mx-auto text-lg px-4 font-bold">
-              سكن طلابي، شقق للإيجار، وعقارات للبيع. اختر القسم المناسب وتصفَّ النتائج حسب المدينة والجامعة.
+              سكن طلابي، شقق للإيجار، عقارات للبيع، مكاتب، ومستودعات. اختر القسم وتصفَّ النتائج حسب المدينة.
             </p>
           </div>
 
@@ -452,6 +452,62 @@ export default function Home() {
                 </Link>
               </div>
             </div>
+
+            <div className="group relative overflow-hidden rounded-[2rem] border border-border bg-white p-2 shadow-[0_18px_40px_-28px_rgba(16,32,39,0.45)] transition-all duration-500 hover:-translate-y-1 hover:border-primary/30">
+              <div className="h-80 relative overflow-hidden rounded-[2.5rem]">
+                <div className="absolute top-6 left-6 z-20 bg-primary text-white px-5 py-2 rounded-xl text-sm font-black shadow-lg flex items-center gap-2">
+                  <Building2 size={16} />
+                  مكاتب
+                </div>
+                <Image
+                  src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800"
+                  alt="مكاتب للإيجار"
+                  fill
+                  className="object-cover group-hover:scale-110 transition-transform duration-1000"
+                />
+              </div>
+              <div className="p-8">
+                <h3 className="text-3xl font-black mb-4 text-slate-900">مكاتب</h3>
+                <p className="text-slate-600 mb-8 leading-relaxed font-bold">
+                  مكاتب إدارية وتجارية للإيجار الشهري، مع المساحة والسعر ووسيلة التواصل.
+                </p>
+                <Link
+                  href="/offices"
+                  className="w-full flex items-center justify-between p-5 rounded-2xl border border-slate-200 bg-white hover:bg-primary hover:border-primary transition-all text-slate-900 hover:text-white font-black text-lg group/btn shadow-sm"
+                >
+                  عرض المكاتب
+                  <ArrowRight size={24} className="group-hover/btn:translate-x-1 transition-transform" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="group relative overflow-hidden rounded-[2rem] border border-border bg-white p-2 shadow-[0_18px_40px_-28px_rgba(16,32,39,0.45)] transition-all duration-500 hover:-translate-y-1 hover:border-primary/30">
+              <div className="h-80 relative overflow-hidden rounded-[2.5rem]">
+                <div className="absolute top-6 left-6 z-20 bg-primary text-white px-5 py-2 rounded-xl text-sm font-black shadow-lg flex items-center gap-2">
+                  <Building2 size={16} />
+                  مستودعات
+                </div>
+                <Image
+                  src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=800"
+                  alt="مستودعات للإيجار"
+                  fill
+                  className="object-cover group-hover:scale-110 transition-transform duration-1000"
+                />
+              </div>
+              <div className="p-8">
+                <h3 className="text-3xl font-black mb-4 text-slate-900">مستودعات</h3>
+                <p className="text-slate-600 mb-8 leading-relaxed font-bold">
+                  مستودعات ومساحات تخزين للإيجار، مع الموقع والمساحة والسعر في إعلان واحد.
+                </p>
+                <Link
+                  href="/warehouses"
+                  className="w-full flex items-center justify-between p-5 rounded-2xl border border-slate-200 bg-white hover:bg-primary hover:border-primary transition-all text-slate-900 hover:text-white font-black text-lg group/btn shadow-sm"
+                >
+                  عرض المستودعات
+                  <ArrowRight size={24} className="group-hover/btn:translate-x-1 transition-transform" />
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -464,7 +520,7 @@ export default function Home() {
               أحدث <span className="text-gradient">الإعلانات</span>
             </h2>
             <p className="text-slate-600 font-bold text-base md:text-lg">
-              سكن طلابي، شقق للإيجار، وعقارات للبيع من مدن فلسطين
+              سكن طلابي، شقق، مكاتب، مستودعات، وعقارات للبيع من مدن فلسطين
             </p>
           </div>
 
@@ -489,6 +545,20 @@ export default function Home() {
                 href: "/sales",
                 items: homeListings
                   .filter((listing) => listing.propertyType === "property_sale")
+                  .slice(0, 3),
+              },
+              {
+                title: "مكاتب",
+                href: "/offices",
+                items: homeListings
+                  .filter((listing) => listing.propertyType === "office")
+                  .slice(0, 3),
+              },
+              {
+                title: "مستودعات",
+                href: "/warehouses",
+                items: homeListings
+                  .filter((listing) => listing.propertyType === "warehouse")
                   .slice(0, 3),
               },
             ].map((group) => (
@@ -883,6 +953,22 @@ export default function Home() {
                     className="text-slate-500 hover:text-primary transition-colors font-bold"
                   >
                     عقارات للبيع
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/offices"
+                    className="text-slate-500 hover:text-primary transition-colors font-bold"
+                  >
+                    مكاتب
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/warehouses"
+                    className="text-slate-500 hover:text-primary transition-colors font-bold"
+                  >
+                    مستودعات
                   </Link>
                 </li>
               </ul>

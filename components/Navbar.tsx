@@ -186,6 +186,8 @@ export default function Navbar() {
     { name: "سكن الطالبات", href: "/studentesses" },
     { name: "شقق للإيجار", href: "/rentals" },
     { name: "عقارات للبيع", href: "/sales" },
+    { name: "مكاتب", href: "/offices" },
+    { name: "مستودعات", href: "/warehouses" },
     { name: "شريك سكن", href: "/roommate" },
     { name: "الخدمات القريبة", href: "/nearby-services" },
   ];

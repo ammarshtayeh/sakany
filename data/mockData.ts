@@ -34,7 +34,9 @@ export interface Review {
 export type PropertyType =
   | "student_housing"
   | "apartment_rental"
-  | "property_sale";
+  | "property_sale"
+  | "office"
+  | "warehouse";
 
 export type SaleKind = "apartment" | "villa" | "land" | "building";
 

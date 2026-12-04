@@ -156,7 +156,12 @@ export default function OwnerSubmitPage() {
             : undefined,
         furnished: propertyType === "apartment_rental" ? furnished : undefined,
         saleKind: propertyType === "property_sale" ? saleKind : undefined,
-        negotiable: propertyType === "property_sale" ? negotiable : undefined,
+        negotiable:
+          propertyType === "property_sale" ||
+          propertyType === "office" ||
+          propertyType === "warehouse"
+            ? negotiable
+            : undefined,
         lat: locationCoords?.lat ?? null,
         lng: locationCoords?.lng ?? null,
       });
@@ -299,7 +304,7 @@ export default function OwnerSubmitPage() {
                     <label className="text-sm font-black text-slate-500 uppercase tracking-widest px-2">
                       نوع الإعلان
                     </label>
-                    <div className="grid md:grid-cols-3 gap-3">
+                    <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-3">
                       {propertyTypeOptions.map((option) => (
                         <button
                           key={option.id}
@@ -469,6 +474,13 @@ export default function OwnerSubmitPage() {
                     </div>
                   )}
 
+                  {(propertyType === "office" || propertyType === "warehouse") && (
+                    <label className="flex items-center gap-3 font-black text-slate-700">
+                      <input type="checkbox" checked={negotiable} onChange={(e) => setNegotiable(e.target.checked)} />
+                      السعر الشهري قابل للتفاوض
+                    </label>
+                  )}
+
                   {propertyType === "property_sale" && (
                     <div className="grid md:grid-cols-2 gap-8">
                       <div className="space-y-3">
@@ -489,12 +501,12 @@ export default function OwnerSubmitPage() {
 
                   <div className="space-y-3">
                     <label className="text-sm font-black text-slate-500 uppercase tracking-widest px-2">
-                      وصف السكن
+                      {propertyType === "office" || propertyType === "warehouse" ? "وصف العقار" : "وصف السكن"}
                     </label>
                     <textarea
                       value={description}
                       onChange={(e) => setDescription(e.target.value)}
-                      placeholder="صف السكن والمميزات المتاحة بالتفصيل..."
+                      placeholder={propertyType === "office" || propertyType === "warehouse" ? "صف العقار والمساحة والموقع بالتفصيل..." : "صف السكن والمميزات المتاحة بالتفصيل..."}
                       rows={5}
                       className="w-full bg-slate-50 border border-slate-200 rounded-[2rem] px-6 py-5 focus:border-primary outline-none transition-all font-bold text-lg text-slate-900 shadow-sm"
                       required

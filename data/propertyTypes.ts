@@ -24,6 +24,18 @@ export const propertyTypeOptions: {
     href: "/sales",
     description: "شقق وفلل وأراضٍ للبيع",
   },
+  {
+    id: "office",
+    label: "مكاتب",
+    href: "/offices",
+    description: "مكاتب للإيجار الشهري",
+  },
+  {
+    id: "warehouse",
+    label: "مستودعات",
+    href: "/warehouses",
+    description: "مستودعات ومساحات تخزين للإيجار",
+  },
 ];
 
 export function propertyTypeLabel(propertyType?: PropertyType) {

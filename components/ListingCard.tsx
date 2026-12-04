@@ -202,7 +202,15 @@ export default function ListingCard({ listing }: ListingCardProps) {
               )}
             </div>
             <div className="text-slate-500 text-[10px] md:text-xs font-black">
-              {listing.type === "room" ? "غرفة" : listing.type === "studio" ? "استوديو" : "شقة"}
+              {propertyType === "office"
+                ? "مكتب"
+                : propertyType === "warehouse"
+                  ? "مستودع"
+                  : listing.type === "room"
+                    ? "غرفة"
+                    : listing.type === "studio"
+                      ? "استوديو"
+                      : "شقة"}
             </div>
           </div>
 
