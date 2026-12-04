@@ -179,8 +179,8 @@ export default function ListingBrowser({
       className={`min-h-screen bg-background text-foreground ${accent === "pink" ? "theme-pink" : ""}`}
     >
       <Navbar />
-      <main className="pt-20 pb-8 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-end gap-6 mb-6">
+      <main className="pt-16 pb-6 px-4 sm:px-5 lg:px-6 max-w-6xl mx-auto">
+        <div className="flex flex-col md:flex-row justify-between items-end gap-4 mb-4">
           <div>
             <div className="flex items-center gap-3 text-primary font-black mb-4">
               <Compass size={24} />
@@ -222,10 +222,10 @@ export default function ListingBrowser({
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="overflow-hidden mb-12"
+              className="overflow-hidden mb-4"
             >
-              <div className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-[2.5rem] p-8 md:p-10 shadow-sm">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+              <div className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-[1.75rem] p-4 md:p-5 shadow-sm">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   <div className="space-y-4">
                     <div className="flex justify-between items-center text-slate-900 dark:text-foreground font-black">
                       <span>السعر الأقصى</span>
@@ -372,9 +372,9 @@ export default function ListingBrowser({
           )}
         </AnimatePresence>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {isLoading ? (
-            <div className="col-span-full py-40 text-center">
+            <div className="col-span-full py-16 text-center">
               <div className="w-16 h-16 border-4 border-slate-200 border-t-primary rounded-full animate-spin mb-4 mx-auto"></div>
               <p className="text-xl font-black text-slate-500">جاري تحميل الإعلانات...</p>
             </div>
@@ -392,7 +392,7 @@ export default function ListingBrowser({
             ))
           )}
           {!isLoading && listings.length === 0 && (
-            <div className="col-span-full rounded-[1.75rem] border border-dashed border-border bg-white px-6 py-16 text-center shadow-[0_16px_36px_-28px_rgba(16,32,39,0.4)]">
+            <div className="col-span-full rounded-[1.75rem] border border-dashed border-border bg-white px-4 py-8 text-center shadow-[0_16px_36px_-28px_rgba(16,32,39,0.4)]">
               <Compass size={48} className="mb-5 mx-auto text-primary" />
               <p className="text-2xl font-black text-slate-900">{emptyText}</p>
               <p className="mt-3 text-sm font-bold text-slate-500">

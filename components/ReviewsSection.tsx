@@ -16,7 +16,7 @@ export default function ReviewsSection({
 }: ReviewsSectionProps) {
   if (!reviews || reviews.length === 0) {
     return (
-      <div className="bg-slate-50 rounded-3xl p-12 text-center">
+      <div className="bg-slate-50 rounded-3xl p-6 text-center">
         <p className="text-slate-500 font-bold">
           لا توجد تقييمات بعد. كن أول من يقيّم هذا السكن!
         </p>
@@ -27,7 +27,7 @@ export default function ReviewsSection({
   return (
     <div className="space-y-8">
       {/* Summary */}
-      <div className="bg-gradient-to-br from-primary/5 to-primary/10 rounded-3xl p-8 md:p-12 border border-primary/20">
+      <div className="bg-gradient-to-br from-primary/5 to-primary/10 rounded-3xl p-4 md:p-5 border border-primary/20">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="text-center md:text-right">
             <h3 className="text-2xl md:text-3xl font-black text-slate-900 mb-2">

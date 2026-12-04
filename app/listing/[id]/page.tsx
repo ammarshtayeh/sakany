@@ -177,9 +177,9 @@ export default function ListingDetails({
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-background pb-20 text-slate-900">
+      <div className="min-h-screen bg-background pb-10 text-slate-900">
         <Navbar />
-        <main className="pt-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center min-h-[50vh]">
+        <main className="pt-16 max-w-6xl mx-auto px-4 sm:px-5 lg:px-6 flex flex-col items-center justify-center min-h-[50vh]">
           <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mb-6"></div>
           <p className="text-xl font-black text-slate-500">جاري تحميل تفاصيل السكن...</p>
         </main>
@@ -214,7 +214,7 @@ export default function ListingDetails({
   const listingSchema = generateListingSchema(listing);
 
   return (
-    <div className={`min-h-screen bg-background pb-20 text-slate-900 dark:text-foreground ${isStudentesses ? "theme-pink" : ""}`}>
+    <div className={`min-h-screen bg-background pb-10 text-slate-900 dark:text-foreground ${isStudentesses ? "theme-pink" : ""}`}>
       {/* JSON-LD Schema */}
       <script
         type="application/ld+json"
@@ -266,13 +266,13 @@ export default function ListingDetails({
         </div>
       )}
 
-      <main className="pt-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-16">
+      <main className="pt-16 max-w-6xl mx-auto px-4 sm:px-5 lg:px-6">
+        <div className="grid lg:grid-cols-2 gap-6">
           {/* Image Gallery */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="space-y-6"
+            className="space-y-4"
           >
             <div
               onClick={() => setIsLightboxOpen(true)}
@@ -327,7 +327,7 @@ export default function ListingDetails({
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-6">
+            <div className="grid grid-cols-3 gap-3">
               {images.map((img, i) => {
                 const isActive = i === currentImageIndex;
                 return (
@@ -354,7 +354,7 @@ export default function ListingDetails({
             className="flex flex-col"
           >
             {isAdmin && (
-              <div className="bg-slate-900 border border-primary/20 p-6 rounded-[2.5rem] mb-10 text-white flex items-center justify-between shadow-2xl animate-in slide-in-from-bottom duration-500">
+              <div className="bg-slate-900 border border-primary/20 p-4 rounded-[1.5rem] mb-4 text-white flex items-center justify-between shadow-2xl animate-in slide-in-from-bottom duration-500">
                 <div className="text-right">
                   <h4 className="text-lg font-black text-primary mb-1">لوحة التحكم السريعة للمسؤول</h4>
                   <p className="text-xs font-bold text-slate-400">بصفتك مديراً للموقع، يمكنك التحكم في هذا العقار.</p>
@@ -370,7 +370,7 @@ export default function ListingDetails({
               </div>
             )}
 
-            <div className="mb-10">
+            <div className="mb-4">
               <div className="flex items-center gap-3 text-primary font-black mb-4">
                 <Building2 size={24} />
                 <span className="uppercase tracking-[0.3em] text-xs">
@@ -406,8 +406,8 @@ export default function ListingDetails({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-6 mb-10">
-              <div className="bg-white p-8 rounded-[2.5rem] border border-slate-200 relative overflow-hidden group shadow-sm">
+            <div className="grid grid-cols-2 gap-3 mb-4">
+              <div className="bg-white p-4 rounded-[1.5rem] border border-slate-200 relative overflow-hidden group shadow-sm">
                 <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 blur-3xl rounded-full"></div>
                 <p className="text-slate-500 text-xs font-black uppercase tracking-widest mb-2">
                   {propertyType === "property_sale" ? "سعر البيع" : "السعر الشهري"}
@@ -417,7 +417,7 @@ export default function ListingDetails({
                   <span className="text-sm font-bold text-primary">₪</span>
                 </p>
               </div>
-              <div className="bg-white p-8 rounded-[2.5rem] border border-slate-200 relative overflow-hidden group shadow-sm">
+              <div className="bg-white p-4 rounded-[1.5rem] border border-slate-200 relative overflow-hidden group shadow-sm">
                 <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 blur-3xl rounded-full"></div>
                 <p className="text-slate-500 text-xs font-black uppercase tracking-widest mb-2">
                   الحالة الآن
@@ -431,7 +431,7 @@ export default function ListingDetails({
               </div>
             </div>
 
-            <div className="mb-12">
+            <div className="mb-5">
               <h3 className="text-xl font-black mb-6 text-slate-900 flex items-center gap-3">
                 <div className="w-8 h-1 bg-primary rounded-full"></div>
                 تفاصيل السكن
@@ -441,7 +441,7 @@ export default function ListingDetails({
               </p>
             </div>
 
-            <div className="grid grid-cols-3 gap-6 mb-12">
+            <div className="grid grid-cols-3 gap-3 mb-5">
               {[
                 {
                   icon: Bed,
@@ -461,7 +461,7 @@ export default function ListingDetails({
               ].map((item, idx) => (
                 <div
                   key={idx}
-                  className="flex flex-col items-center p-6 bg-white rounded-3xl border border-slate-200 hover:border-primary/30 transition-colors shadow-sm"
+                  className="flex flex-col items-center p-3 bg-white rounded-2xl border border-slate-200 hover:border-primary/30 transition-colors shadow-sm"
                 >
                   <item.icon size={24} className="text-primary mb-3" />
                   <span className="text-slate-900 font-black text-lg">
@@ -474,7 +474,7 @@ export default function ListingDetails({
               ))}
             </div>
 
-            <div className="mb-12">
+            <div className="mb-5">
               <h3 className="text-xl font-black mb-8 text-slate-900 flex items-center gap-3">
                 <div className="w-8 h-1 bg-primary rounded-full"></div>
                 المميزات والخدمات
@@ -483,7 +483,7 @@ export default function ListingDetails({
                 {listing.features.map((feature, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-4 p-5 bg-white rounded-2xl border border-slate-200 text-slate-600 group hover:border-primary/30 transition-all shadow-sm"
+                    className="flex items-center gap-3 p-3 bg-white rounded-2xl border border-slate-200 text-slate-600 group hover:border-primary/30 transition-all shadow-sm"
                   >
                     <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
                       {feature.includes("إنترنت") ? (
@@ -502,7 +502,7 @@ export default function ListingDetails({
 
             {/* Map Section */}
             {listing.lat && listing.lng && (
-              <div className="mb-12">
+              <div className="mb-5">
                 <h3 className="text-xl font-black mb-8 text-slate-900 flex items-center gap-3">
                   <div className="w-8 h-1 bg-primary rounded-full"></div>
                   الموقع على الخريطة
@@ -518,9 +518,9 @@ export default function ListingDetails({
             )}
 
             {/* Owner Section */}
-            <div className="bg-premium-gradient p-8 md:p-10 rounded-[2rem] shadow-[0_24px_50px_-24px_rgba(20,102,124,0.55)] text-white relative overflow-hidden mb-12">
+            <div className="bg-premium-gradient p-5 rounded-[1.5rem] shadow-[0_24px_50px_-24px_rgba(20,102,124,0.55)] text-white relative overflow-hidden mb-5">
               <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 blur-3xl rounded-full -translate-y-1/2 translate-x-1/2"></div>
-              <div className="flex items-center gap-6 mb-10 relative z-10">
+              <div className="flex items-center gap-3 mb-4 relative z-10">
                 <div className="w-24 h-24 rounded-[2rem] bg-slate-100 overflow-hidden ring-4 ring-white/20 shadow-inner">
                   <Image
                     src={`https://ui-avatars.com/api/?name=${listing.ownerName}&background=000&color=fff&size=128`}
@@ -538,7 +538,7 @@ export default function ListingDetails({
                 </div>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-6 relative z-10">
+              <div className="grid sm:grid-cols-2 gap-3 relative z-10">
                 <a
                   href={`tel:${listing.ownerPhone}`}
                   onClick={handleContactClick}
@@ -563,7 +563,7 @@ export default function ListingDetails({
             </div>
 
             {/* Reviews Section */}
-            <div className="mt-12 space-y-8">
+            <div className="mt-6 space-y-4">
               <ReviewsSection
                 reviews={listing.reviews || []}
                 averageRating={averageRating}
@@ -575,8 +575,8 @@ export default function ListingDetails({
 
         {/* Similar Listings */}
         {similarListings.length > 0 && (
-          <div className="mt-32">
-            <div className="flex justify-between items-end mb-16 px-4">
+          <div className="mt-10">
+            <div className="flex justify-between items-end mb-4 px-1">
               <div className="text-right">
                 <h2 className="text-4xl font-black text-slate-900 mb-4">
                   سكنات <span className="text-gradient">مشابهة</span>
@@ -593,24 +593,24 @@ export default function ListingDetails({
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {similarListings.map((simListing) => (
                 <ListingCard key={simListing.id} listing={simListing} />
               ))}
             </div>
           </div>
         )}
-      <section className="mt-32">
-  <div className="flex justify-between items-end mb-16 px-4">
+      <section className="mt-10">
+  <div className="flex justify-between items-end mb-4 px-1">
     <h2 className="text-4xl font-black text-slate-900 mb-4">قريب منك</h2>
   </div>
   {servicesLoading ? (
-    <div className="flex flex-col items-center justify-center py-12">
+    <div className="flex flex-col items-center justify-center py-6">
       <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mb-4" />
       <p className="text-slate-400 dark:text-slate-500 font-bold">جاري تحميل الخدمات القريبة...</p>
     </div>
   ) : (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
       {nearbyServices.map((service) => (
         <SponsoredCard key={service.id} service={service} variant="compact" />
       ))}

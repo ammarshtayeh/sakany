@@ -88,7 +88,7 @@ export default function ListingCard({ listing }: ListingCardProps) {
       }`}
     >
       <Link href={`/listing/${listing.id}`}>
-        <div className="relative h-44 overflow-hidden">
+        <div className="relative h-40 overflow-hidden">
           <Image
             src={listing.image}
             alt={listing.title}
@@ -97,9 +97,9 @@ export default function ListingCard({ listing }: ListingCardProps) {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
 
-          <div className="absolute top-4 right-4 flex gap-2">
+          <div className="absolute top-3 right-3 flex gap-1.5">
             <span
-              className={`px-4 py-2 rounded-xl text-sm font-bold border ${
+              className={`px-2.5 py-1 rounded-lg text-sm font-bold border ${
                 isStudentesses
                   ? "bg-primary text-white"
                   : "bg-primary text-white"
@@ -107,7 +107,7 @@ export default function ListingCard({ listing }: ListingCardProps) {
             >
               {badgeLabel}
             </span>
-            <span className="px-4 py-2 bg-white border border-white rounded-xl text-sm font-bold text-slate-900">
+            <span className="px-2.5 py-1 bg-white border border-white rounded-lg text-sm font-bold text-slate-900">
               {listing.status === "available" ? "متاح" : "محجوز"}
             </span>
           </div>
@@ -115,7 +115,7 @@ export default function ListingCard({ listing }: ListingCardProps) {
           {/* Favorite button */}
           <button
             onClick={toggleFavorite}
-            className={`absolute top-4 left-4 w-12 h-12 flex items-center justify-center rounded-2xl border transition-colors ${
+            className={`absolute top-3 left-3 w-9 h-9 flex items-center justify-center rounded-xl border transition-colors ${
               isFavorite
                 ? "bg-red-500/90 border-red-400/50 text-white scale-110"
                 : "bg-white/20 border-white/20 text-white hover:bg-red-500/70 hover:border-red-400/50"
@@ -148,15 +148,15 @@ export default function ListingCard({ listing }: ListingCardProps) {
           </div>
         </div>
 
-        <div className="p-4">
-          <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-[10px] md:text-xs font-bold mb-3">
+        <div className="p-3">
+          <div className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 text-[10px] md:text-xs font-bold mb-2">
             <MapPin size={14} className="text-primary" />
             <span className="line-clamp-1">{listing.location}</span>
           </div>
 
           {/* Rating */}
           {averageRating > 0 && (
-            <div className="mb-3">
+            <div className="mb-2">
               <StarRating
                 rating={averageRating}
                 readonly
@@ -167,11 +167,11 @@ export default function ListingCard({ listing }: ListingCardProps) {
             </div>
           )}
 
-          <h3 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-foreground mb-4 line-clamp-2 group-hover:text-primary transition-colors">
+          <h3 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-foreground mb-2 line-clamp-2 group-hover:text-primary transition-colors">
             {listing.title}
           </h3>
 
-          <div className="flex items-center justify-between mb-3 pb-3 border-b border-slate-100 dark:border-border">
+          <div className="flex items-center justify-between mb-2 pb-2 border-b border-slate-100 dark:border-border">
             <div className="flex gap-3 md:gap-4">
               {listing.beds && (
                 <div className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">

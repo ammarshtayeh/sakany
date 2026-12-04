@@ -58,7 +58,7 @@ export default function AddReviewForm({
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="bg-green-50 border border-green-200 rounded-3xl p-12 text-center"
+        className="bg-green-50 border border-green-200 rounded-3xl p-6 text-center"
       >
         <div className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
           <Send size={32} className="text-white" />
@@ -76,7 +76,7 @@ export default function AddReviewForm({
   return (
     <div
       data-listing-id={listingId}
-      className="bg-white border border-slate-200 rounded-3xl p-8 md:p-12"
+      className="bg-white border border-slate-200 rounded-3xl p-4 md:p-5"
     >
       <h3 className="text-2xl md:text-3xl font-black text-slate-900 mb-6">
         أضف تقييمك

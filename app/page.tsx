@@ -139,14 +139,14 @@ export default function Home() {
       {/* Hero Section */}
       <section
         id="hero"
-        className="relative pt-24 pb-10 lg:pt-28 lg:pb-14 overflow-hidden bg-slate-50/50"
+        className="relative pt-20 pb-6 lg:pt-20 lg:pb-8 overflow-hidden bg-slate-50/50"
       >
         {/* Background Aurora Glow Blobs */}
         <div className="absolute top-1/4 left-[10%] w-96 h-96 bg-primary/10 rounded-full blur-[100px] animate-pulse-slow pointer-events-none z-0"></div>
         <div className="absolute bottom-1/4 right-[10%] w-80 h-80 bg-accent/10 rounded-full blur-[80px] animate-pulse-slow-reverse pointer-events-none z-0"></div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-6 items-center">
             <motion.div
               initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -159,7 +159,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.2 }}
                 viewport={{ once: true }}
-                className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 text-primary text-xs font-bold mb-6 border border-accent/20"
+                className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 text-primary text-xs font-bold mb-3 border border-accent/20"
               >
                 <GraduationCap size={14} />
                 <span>المنصة الفلسطينية للإعلانات العقارية</span>
@@ -180,7 +180,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.6 }}
                 viewport={{ once: true }}
-                className="text-xl text-slate-700 mb-10 max-w-2xl mx-auto lg:mr-0 leading-relaxed font-medium"
+                className="text-xl text-slate-700 mb-5 max-w-2xl mx-auto lg:mr-0 leading-relaxed font-medium"
               >
                 سكنو منصة فلسطينية للسكن الطلابي، واستئجار الشقق، وبيع العقارات
                 في مدن فلسطين. تصفّح حسب المدينة والجامعة وتواصل مع المعلن مباشرة.
@@ -194,14 +194,14 @@ export default function Home() {
               >
                 <Link
                   href="/students"
-                  className="bg-primary text-white px-8 py-5 rounded-2xl text-xl font-bold shadow-lg shadow-primary/20 hover:bg-primary-700 transition-colors flex items-center justify-center gap-2"
+                  className="bg-primary text-white px-6 py-3 rounded-2xl text-xl font-bold shadow-lg shadow-primary/20 hover:bg-primary-700 transition-colors flex items-center justify-center gap-2"
                 >
                   تصفح السكنات المتاحة
                   <ArrowRight size={20} />
                 </Link>
                 <button
                   onClick={() => setIsOwnerModalOpen(true)}
-                  className="bg-white border-2 border-slate-300 text-slate-900 px-8 py-5 rounded-2xl text-xl font-bold hover:border-primary hover:text-primary transition-colors flex items-center justify-center gap-2"
+                  className="bg-white border-2 border-slate-300 text-slate-900 px-6 py-3 rounded-2xl text-xl font-bold hover:border-primary hover:text-primary transition-colors flex items-center justify-center gap-2"
                 >
                   عرض سكنك الآن
                   <Phone size={20} />
@@ -213,7 +213,7 @@ export default function Home() {
                 whileInView={{ opacity: 0.6 }}
                 transition={{ delay: 1 }}
                 viewport={{ once: true }}
-                className="mt-12 flex items-center justify-center lg:justify-start gap-8 opacity-60 text-slate-500"
+                className="mt-6 flex items-center justify-center lg:justify-start gap-4 opacity-60 text-slate-500"
               >
                 <div className="flex flex-col items-center lg:items-end">
                   <span className="text-2xl font-bold">500+</span>
@@ -236,7 +236,7 @@ export default function Home() {
               whileInView={{ opacity: 1, x: 0, scale: 1 }}
               transition={{ duration: 1, ease: "easeOut" }}
               viewport={{ once: true }}
-              className="relative lg:h-[650px] md:h-[500px] h-[350px] rounded-[2rem] lg:rounded-[3rem] overflow-hidden shadow-2xl border border-white/5"
+              className="relative lg:h-[340px] md:h-[280px] h-[220px] rounded-[1.5rem] overflow-hidden shadow-2xl border border-white/5"
             >
               <Image
                 src="/images/hero.png"
@@ -246,7 +246,7 @@ export default function Home() {
                 priority
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent"></div>
-              <div className="absolute bottom-4 right-4 left-4 md:bottom-8 md:right-8 md:left-8 glass p-6 md:p-8 rounded-2xl md:rounded-3xl border border-white/10">
+              <div className="absolute bottom-3 right-3 left-3 md:bottom-4 md:right-4 md:left-4 glass p-4 md:p-5 rounded-2xl border border-white/10">
                 <div className="flex items-center gap-4 md:gap-5">
                   <div className="w-10 h-10 md:w-14 md:h-14 rounded-xl md:rounded-2xl bg-primary flex items-center justify-center text-white shadow-xl shadow-primary/40">
                     <ShieldCheck size={24} className="md:w-8 md:h-8" />
@@ -268,14 +268,14 @@ export default function Home() {
 
       {/* active ads banner */}
       {ads.length > 0 && (
-        <section className="py-12 bg-white relative overflow-hidden">
+        <section className="py-6 bg-white relative overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="flex items-center gap-3 mb-8">
+            <div className="flex items-center gap-3 mb-4">
               <span className="w-2.5 h-2.5 bg-primary rounded-full animate-ping"></span>
               <h3 className="text-xl font-black text-slate-900">عروض وإعلانات مميزة</h3>
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {ads.map((ad) => (
                 <div key={ad.id} className="relative overflow-hidden rounded-[2.5rem] bg-slate-900 group h-64 border border-slate-800 shadow-xl">
                   <Image
@@ -286,7 +286,7 @@ export default function Home() {
                     className="object-cover opacity-60 group-hover:scale-105 transition-transform duration-[1.5s]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
-                  <div className="absolute inset-0 p-8 flex flex-col justify-end">
+                  <div className="absolute inset-0 p-5 flex flex-col justify-end">
                     <h4 className="text-xl md:text-2xl font-black text-white mb-4 leading-snug line-clamp-2">
                       {ad.title}
                     </h4>
@@ -310,10 +310,10 @@ export default function Home() {
       )}
 
       {/* Categories Section */}
-      <section id="categories" className="py-8 lg:py-12 bg-slate-50">
+      <section id="categories" className="py-6 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center mb-8">
-            <h2 className="text-4xl lg:text-6xl font-black mb-6 text-slate-900 tracking-tight">
+          <div className="text-center mb-4">
+            <h2 className="text-4xl lg:text-6xl font-black mb-3 text-slate-900 tracking-tight">
               أقسام العقارات في{" "}
               <span className="text-gradient underline decoration-primary/10 underline-offset-8">
                 فلسطين
@@ -324,10 +324,10 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 lg:gap-10 px-4 sm:px-0">
+          <div className="grid md:grid-cols-2 gap-4 lg:gap-5 px-4 sm:px-0">
             {/* Men's Housing */}
             <div className="group relative overflow-hidden rounded-[2rem] border border-border bg-white p-2 shadow-[0_18px_40px_-28px_rgba(16,32,39,0.45)] transition-all duration-500 hover:-translate-y-1 hover:border-primary/30">
-              <div className="h-52 relative overflow-hidden rounded-[2.5rem]">
+              <div className="h-40 relative overflow-hidden rounded-[1.5rem]">
                 <div className="absolute top-6 left-6 z-20 bg-primary text-white px-5 py-2 rounded-xl text-sm font-black shadow-lg shadow-primary/30 flex items-center gap-2">
                   <Users size={16} />
                   سكن الشباب
@@ -340,17 +340,17 @@ export default function Home() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-60"></div>
               </div>
-              <div className="p-5">
-                <h3 className="text-3xl font-black mb-4 text-slate-900">
+              <div className="p-4">
+                <h3 className="text-3xl font-black mb-2 text-slate-900">
                   طلاب جامعة النجاح
                 </h3>
-                <p className="text-slate-600 mb-8 leading-relaxed font-bold">
+                <p className="text-slate-600 mb-4 leading-relaxed font-bold">
                   سكنات بالقرب من الحرم الجديد (شارع تونس والأكاديمية) والحرم
                   القديم، بخدمات متنوعة وتجهيزات كاملة.
                 </p>
                 <Link
                   href="/students"
-                  className="w-full flex items-center justify-between p-5 rounded-2xl border border-slate-200 bg-white hover:bg-primary hover:border-primary transition-all text-slate-900 hover:text-white font-black text-lg group/btn shadow-sm"
+                  className="w-full flex items-center justify-between p-3 rounded-2xl border border-slate-200 bg-white hover:bg-primary hover:border-primary transition-all text-slate-900 hover:text-white font-black text-lg group/btn shadow-sm"
                 >
                   عرض السكنات المتاحة
                   <ArrowRight
@@ -363,7 +363,7 @@ export default function Home() {
 
             {/* Women's Housing */}
             <div className="group relative overflow-hidden rounded-[2rem] border border-border bg-white p-2 shadow-[0_18px_40px_-28px_rgba(16,32,39,0.45)] transition-all duration-500 hover:-translate-y-1 hover:border-pink-300">
-              <div className="h-52 relative overflow-hidden rounded-[2.5rem]">
+              <div className="h-40 relative overflow-hidden rounded-[1.5rem]">
                 <div className="absolute top-6 left-6 z-20 bg-pink-600 text-white px-5 py-2 rounded-xl text-sm font-black shadow-2xl flex items-center gap-2">
                   <Users size={16} />
                   سكن الطالبات
@@ -376,17 +376,17 @@ export default function Home() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-60"></div>
               </div>
-              <div className="p-5">
-                <h3 className="text-3xl font-black mb-4 text-slate-900">
+              <div className="p-4">
+                <h3 className="text-3xl font-black mb-2 text-slate-900">
                   طالبات جامعة النجاح
                 </h3>
-                <p className="text-slate-600 mb-8 leading-relaxed font-bold">
+                <p className="text-slate-600 mb-4 leading-relaxed font-bold">
                   بيئة آمنة في أرقى مناطق نابلس (رفيديا والمخفية)، نوفر لك
                   الخصوصية التامة مع خدمات النقل والصيانة.
                 </p>
                 <Link
                   href="/studentesses"
-                  className="w-full flex items-center justify-between p-5 rounded-2xl border border-slate-200 bg-white hover:bg-pink-600 hover:border-pink-600 transition-all text-slate-900 hover:text-white font-black text-lg group/btn shadow-sm"
+                  className="w-full flex items-center justify-between p-3 rounded-2xl border border-slate-200 bg-white hover:bg-pink-600 hover:border-pink-600 transition-all text-slate-900 hover:text-white font-black text-lg group/btn shadow-sm"
                 >
                   عرض السكنات المتاحة
                   <ArrowRight
@@ -398,7 +398,7 @@ export default function Home() {
             </div>
 
             <div className="group relative overflow-hidden rounded-[2rem] border border-border bg-white p-2 shadow-[0_18px_40px_-28px_rgba(16,32,39,0.45)] transition-all duration-500 hover:-translate-y-1 hover:border-primary/30">
-              <div className="h-52 relative overflow-hidden rounded-[2.5rem]">
+              <div className="h-40 relative overflow-hidden rounded-[1.5rem]">
                 <div className="absolute top-6 left-6 z-20 bg-primary text-white px-5 py-2 rounded-xl text-sm font-black shadow-2xl flex items-center gap-2">
                   <Building2 size={16} />
                   استئجار شقق
@@ -410,14 +410,14 @@ export default function Home() {
                   className="object-cover group-hover:scale-110 transition-transform duration-1000"
                 />
               </div>
-              <div className="p-5">
-                <h3 className="text-3xl font-black mb-4 text-slate-900">شقق للإيجار</h3>
-                <p className="text-slate-600 mb-8 leading-relaxed font-bold">
+              <div className="p-4">
+                <h3 className="text-3xl font-black mb-2 text-slate-900">شقق للإيجار</h3>
+                <p className="text-slate-600 mb-4 leading-relaxed font-bold">
                   شقق سكنية للإيجار الشهري في عدة مدن، مع صور وسعر ووسيلة تواصل مباشرة.
                 </p>
                 <Link
                   href="/rentals"
-                  className="w-full flex items-center justify-between p-5 rounded-2xl border border-slate-200 bg-white hover:bg-primary hover:border-primary transition-all text-slate-900 hover:text-white font-black text-lg group/btn shadow-sm"
+                  className="w-full flex items-center justify-between p-3 rounded-2xl border border-slate-200 bg-white hover:bg-primary hover:border-primary transition-all text-slate-900 hover:text-white font-black text-lg group/btn shadow-sm"
                 >
                   عرض الشقق المتاحة
                   <ArrowRight size={24} className="group-hover/btn:translate-x-1 transition-transform" />
@@ -426,7 +426,7 @@ export default function Home() {
             </div>
 
             <div className="group relative overflow-hidden rounded-[2rem] border border-border bg-white p-2 shadow-[0_18px_40px_-28px_rgba(16,32,39,0.45)] transition-all duration-500 hover:-translate-y-1 hover:border-accent/40">
-              <div className="h-52 relative overflow-hidden rounded-[2.5rem]">
+              <div className="h-40 relative overflow-hidden rounded-[1.5rem]">
                 <div className="absolute top-6 left-6 z-20 bg-accent text-white px-5 py-2 rounded-xl text-sm font-black shadow-lg flex items-center gap-2">
                   <Building2 size={16} />
                   بيع عقارات
@@ -438,14 +438,14 @@ export default function Home() {
                   className="object-cover group-hover:scale-110 transition-transform duration-1000"
                 />
               </div>
-              <div className="p-5">
-                <h3 className="text-3xl font-black mb-4 text-slate-900">عقارات للبيع</h3>
-                <p className="text-slate-600 mb-8 leading-relaxed font-bold">
+              <div className="p-4">
+                <h3 className="text-3xl font-black mb-2 text-slate-900">عقارات للبيع</h3>
+                <p className="text-slate-600 mb-4 leading-relaxed font-bold">
                   شقق وفلل وأراضٍ للبيع، مع السعر والموقع وبيانات التواصل في إعلان واحد.
                 </p>
                 <Link
                   href="/sales"
-                  className="w-full flex items-center justify-between p-5 rounded-2xl border border-slate-200 bg-white hover:bg-accent hover:border-accent transition-all text-slate-900 hover:text-white font-black text-lg group/btn shadow-sm"
+                  className="w-full flex items-center justify-between p-3 rounded-2xl border border-slate-200 bg-white hover:bg-accent hover:border-accent transition-all text-slate-900 hover:text-white font-black text-lg group/btn shadow-sm"
                 >
                   عرض العقارات المعروضة
                   <ArrowRight size={24} className="group-hover/btn:translate-x-1 transition-transform" />
@@ -454,7 +454,7 @@ export default function Home() {
             </div>
 
             <div className="group relative overflow-hidden rounded-[2rem] border border-border bg-white p-2 shadow-[0_18px_40px_-28px_rgba(16,32,39,0.45)] transition-all duration-500 hover:-translate-y-1 hover:border-primary/30">
-              <div className="h-52 relative overflow-hidden rounded-[2.5rem]">
+              <div className="h-40 relative overflow-hidden rounded-[1.5rem]">
                 <div className="absolute top-6 left-6 z-20 bg-primary text-white px-5 py-2 rounded-xl text-sm font-black shadow-lg flex items-center gap-2">
                   <Building2 size={16} />
                   مكاتب
@@ -466,14 +466,14 @@ export default function Home() {
                   className="object-cover group-hover:scale-110 transition-transform duration-1000"
                 />
               </div>
-              <div className="p-5">
-                <h3 className="text-3xl font-black mb-4 text-slate-900">مكاتب</h3>
-                <p className="text-slate-600 mb-8 leading-relaxed font-bold">
+              <div className="p-4">
+                <h3 className="text-3xl font-black mb-2 text-slate-900">مكاتب</h3>
+                <p className="text-slate-600 mb-4 leading-relaxed font-bold">
                   مكاتب إدارية وتجارية للإيجار الشهري، مع المساحة والسعر ووسيلة التواصل.
                 </p>
                 <Link
                   href="/offices"
-                  className="w-full flex items-center justify-between p-5 rounded-2xl border border-slate-200 bg-white hover:bg-primary hover:border-primary transition-all text-slate-900 hover:text-white font-black text-lg group/btn shadow-sm"
+                  className="w-full flex items-center justify-between p-3 rounded-2xl border border-slate-200 bg-white hover:bg-primary hover:border-primary transition-all text-slate-900 hover:text-white font-black text-lg group/btn shadow-sm"
                 >
                   عرض المكاتب
                   <ArrowRight size={24} className="group-hover/btn:translate-x-1 transition-transform" />
@@ -482,7 +482,7 @@ export default function Home() {
             </div>
 
             <div className="group relative overflow-hidden rounded-[2rem] border border-border bg-white p-2 shadow-[0_18px_40px_-28px_rgba(16,32,39,0.45)] transition-all duration-500 hover:-translate-y-1 hover:border-primary/30">
-              <div className="h-52 relative overflow-hidden rounded-[2.5rem]">
+              <div className="h-40 relative overflow-hidden rounded-[1.5rem]">
                 <div className="absolute top-6 left-6 z-20 bg-primary text-white px-5 py-2 rounded-xl text-sm font-black shadow-lg flex items-center gap-2">
                   <Building2 size={16} />
                   مستودعات
@@ -494,14 +494,14 @@ export default function Home() {
                   className="object-cover group-hover:scale-110 transition-transform duration-1000"
                 />
               </div>
-              <div className="p-5">
-                <h3 className="text-3xl font-black mb-4 text-slate-900">مستودعات</h3>
-                <p className="text-slate-600 mb-8 leading-relaxed font-bold">
+              <div className="p-4">
+                <h3 className="text-3xl font-black mb-2 text-slate-900">مستودعات</h3>
+                <p className="text-slate-600 mb-4 leading-relaxed font-bold">
                   مستودعات ومساحات تخزين للإيجار، مع الموقع والمساحة والسعر في إعلان واحد.
                 </p>
                 <Link
                   href="/warehouses"
-                  className="w-full flex items-center justify-between p-5 rounded-2xl border border-slate-200 bg-white hover:bg-primary hover:border-primary transition-all text-slate-900 hover:text-white font-black text-lg group/btn shadow-sm"
+                  className="w-full flex items-center justify-between p-3 rounded-2xl border border-slate-200 bg-white hover:bg-primary hover:border-primary transition-all text-slate-900 hover:text-white font-black text-lg group/btn shadow-sm"
                 >
                   عرض المستودعات
                   <ArrowRight size={24} className="group-hover/btn:translate-x-1 transition-transform" />
@@ -513,9 +513,9 @@ export default function Home() {
       </section>
 
       {/* Featured Listings Section */}
-      <section id="featured" className="py-10 md:py-14">
+      <section id="featured" className="py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-10 md:mb-14 max-w-3xl">
+          <div className="mb-4 max-w-3xl">
             <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-4 tracking-tight">
               أحدث <span className="text-gradient">الإعلانات</span>
             </h2>
@@ -524,7 +524,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="space-y-8">
+          <div className="space-y-4">
             {[
               {
                 title: "سكن طلابي",
@@ -564,9 +564,9 @@ export default function Home() {
             ].map((group) => (
               <article
                 key={group.title}
-                className="rounded-[1.75rem] border border-border bg-white/90 p-5 md:p-8 shadow-[0_18px_40px_-28px_rgba(16,32,39,0.4)]"
+                className="rounded-[1.75rem] border border-border bg-white/90 p-4 shadow-[0_18px_40px_-28px_rgba(16,32,39,0.4)]"
               >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
                   <h3 className="text-2xl font-black text-slate-900">{group.title}</h3>
                   <Link
                     href={group.href}
@@ -577,13 +577,13 @@ export default function Home() {
                   </Link>
                 </div>
                 {group.items.length > 0 ? (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     {group.items.map((listing) => (
                       <ListingCard key={listing.id} listing={listing} />
                     ))}
                   </div>
                 ) : (
-                  <div className="rounded-2xl border border-dashed border-border bg-slate-50 px-6 py-10 text-center">
+                  <div className="rounded-2xl border border-dashed border-border bg-slate-50 px-4 py-6 text-center">
                     <p className="text-lg font-black text-slate-700">
                       لا توجد إعلانات منشورة في هذا القسم بعد
                     </p>
@@ -599,13 +599,13 @@ export default function Home() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-10 bg-slate-900 overflow-hidden relative">
+      <section className="py-6 bg-slate-900 overflow-hidden relative">
         <div className="absolute top-0 left-0 w-full h-full opacity-10">
           <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary blur-[120px] rounded-full"></div>
           <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-accent blur-[120px] rounded-full"></div>
         </div>
         <div className="max-w-7xl mx-auto px-4 relative z-10">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
             {[
               { label: "طالب يبحث عن سكن", value: "2,500+", icon: Users },
               { label: "سكن موثق", value: "180+", icon: ShieldCheck },
@@ -613,7 +613,7 @@ export default function Home() {
               { label: "نسبة رضا الطلاب", value: "98%", icon: GraduationCap },
             ].map((stat, idx) => (
               <div key={idx} className="text-center group">
-                <div className="inline-flex p-4 rounded-2xl bg-white/5 border border-white/10 mb-6 group-hover:scale-110 transition-transform">
+                <div className="inline-flex p-3 rounded-2xl bg-white/5 border border-white/10 mb-3 group-hover:scale-110 transition-transform">
                   <stat.icon className="text-primary w-8 h-8" />
                 </div>
                 <div className="text-4xl md:text-5xl font-black text-white mb-2 italic">
@@ -629,10 +629,10 @@ export default function Home() {
       </section>
 
       {/* How it Works Section */}
-      <section className="py-8 md:py-12 bg-white">
+      <section className="py-6 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-8">
-            <h2 className="text-4xl lg:text-5xl font-black text-slate-900 mb-6">
+          <div className="text-center mb-4">
+            <h2 className="text-4xl lg:text-5xl font-black text-slate-900 mb-3">
               كيف تجد سكنك في <span className="text-gradient">3 خطوات؟</span>
             </h2>
             <p className="text-slate-500 max-w-2xl mx-auto font-bold text-lg">
@@ -640,7 +640,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-12 relative">
+          <div className="grid md:grid-cols-3 gap-4 relative">
             {/* Connection Line */}
             <div className="hidden lg:block absolute top-1/2 left-0 w-full h-1 bg-slate-100 -translate-y-1/2 z-0"></div>
 
@@ -663,9 +663,9 @@ export default function Home() {
             ].map((item, idx) => (
               <div
                 key={idx}
-                className="relative z-10 bg-white p-10 rounded-[3rem] border border-slate-100 shadow-xl shadow-slate-200/20 hover:border-primary/20 transition-all group"
+                className="relative z-10 bg-white p-5 rounded-[2rem] border border-slate-100 shadow-xl shadow-slate-200/20 hover:border-primary/20 transition-all group"
               >
-                <div className="w-16 h-16 rounded-2xl bg-primary text-white flex items-center justify-center text-2xl font-black mb-8 shadow-lg shadow-primary/20 group-hover:scale-110 transition-transform">
+                <div className="w-16 h-16 rounded-2xl bg-primary text-white flex items-center justify-center text-2xl font-black mb-4 shadow-lg shadow-primary/20 group-hover:scale-110 transition-transform">
                   {item.step}
                 </div>
                 <h3 className="text-2xl font-black text-slate-900 mb-4">
@@ -681,15 +681,15 @@ export default function Home() {
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-8 md:py-12 bg-slate-50 relative overflow-hidden">
+      <section className="py-6 bg-slate-50 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 relative z-10">
-          <div className="text-center mb-8">
-            <h2 className="text-4xl lg:text-5xl font-black text-slate-900 mb-6">
+          <div className="text-center mb-4">
+            <h2 className="text-4xl lg:text-5xl font-black text-slate-900 mb-3">
               ماذا يقول <span className="text-gradient">طلابنا؟</span>
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
               {
                 name: "أحمد منصور",
@@ -709,7 +709,7 @@ export default function Home() {
             ].map((item, idx) => (
               <div
                 key={idx}
-                className="bg-white p-8 rounded-[2.5rem] border border-slate-200 shadow-sm hover:shadow-xl transition-all"
+                className="bg-white p-4 rounded-[1.75rem] border border-slate-200 shadow-sm hover:shadow-xl transition-all"
               >
                 <div className="flex gap-1 text-orange-500 mb-6">
                   {Array(5)
@@ -718,7 +718,7 @@ export default function Home() {
                       <span key={i}>★</span>
                     ))}
                 </div>
-                <p className="text-slate-700 font-bold italic mb-8 leading-relaxed">
+                <p className="text-slate-700 font-bold italic mb-4 leading-relaxed">
                   {`"${item.text}"`}
                 </p>
                 <div className="flex items-center gap-4">
@@ -739,9 +739,9 @@ export default function Home() {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-8 md:py-12 bg-white">
+      <section className="py-6 bg-white">
         <div className="max-w-3xl mx-auto px-4">
-          <div className="text-center mb-16">
+          <div className="text-center mb-4">
             <h2 className="text-3xl lg:text-4xl font-black text-slate-900 mb-4 italic">
               الأسئلة الشائعة
             </h2>
@@ -783,37 +783,37 @@ export default function Home() {
       </section>
 
       {/* Property Owner Section */}
-      <section id="owner-contact" className="py-8 md:py-12 relative overflow-hidden">
+      <section id="owner-contact" className="py-6 relative overflow-hidden">
         <div className="absolute inset-0 bg-primary/5 -skew-y-3 origin-right"></div>
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 relative z-10">
-          <div className="bg-white border border-slate-200 rounded-[4rem] p-10 md:p-20 shadow-xl overflow-hidden relative group">
+          <div className="bg-white border border-slate-200 rounded-[2rem] p-5 md:p-8 shadow-xl overflow-hidden relative group">
             <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2 group-hover:bg-primary/10 transition-all duration-700"></div>
 
-            <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div className="grid lg:grid-cols-2 gap-6 items-center">
               <div>
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-xs font-black mb-8 border border-primary/20">
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-xs font-black mb-4 border border-primary/20">
                   <Building2 size={16} />
                   <span>خاص بأصحاب العقارات في فلسطين</span>
                 </div>
-                <h2 className="text-3xl md:text-6xl font-black text-slate-900 mb-6 md:mb-8 leading-tight">
+                <h2 className="text-3xl md:text-6xl font-black text-slate-900 mb-6 md:mb-4 leading-tight">
                   هل تملك عقاراً وتريد{" "}
                   <span className="text-gradient">تأجيره؟</span>
                 </h2>
-                <p className="text-slate-600 text-lg md:text-xl leading-relaxed mb-12 font-bold">
+                <p className="text-slate-600 text-lg md:text-xl leading-relaxed mb-6 font-bold">
                   انضم إلى المنصة الفلسطينية للإعلانات العقارية. نربطك بمن يبحث
                   عن السكن أو الشراء في مدن فلسطين، ونسوّق عقارك بصورة واضحة.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-5">
                   <button
                     onClick={() => setIsOwnerModalOpen(true)}
-                    className="bg-premium-gradient text-white px-10 py-5 rounded-2xl font-black text-xl shadow-2xl shadow-primary/30 hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-3 text-center"
+                    className="bg-premium-gradient text-white px-6 py-3 rounded-2xl font-black text-xl shadow-2xl shadow-primary/30 hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-3 text-center"
                   >
                     عرض سكنك الآن
                     <ArrowRight size={24} />
                   </button>
                   <Link
                     href="/owner/login"
-                    className="bg-white border border-slate-200 text-slate-700 px-10 py-5 rounded-2xl font-black text-xl hover:bg-slate-50 transition-all flex items-center justify-center gap-3 text-center shadow-sm"
+                    className="bg-white border border-slate-200 text-slate-700 px-6 py-3 rounded-2xl font-black text-xl hover:bg-slate-50 transition-all flex items-center justify-center gap-3 text-center shadow-sm"
                   >
                     دخول لوحة التحكم
                   </Link>
@@ -822,8 +822,8 @@ export default function Home() {
 
               <div className="relative">
                 <div className="grid grid-cols-2 gap-6">
-                  <div className="space-y-6">
-                    <div className="bg-slate-50 border border-slate-200 p-8 rounded-[2.5rem] hover:border-primary/30 transition-all">
+                  <div className="space-y-3">
+                    <div className="bg-slate-50 border border-slate-200 p-4 rounded-[1.5rem] hover:border-primary/30 transition-all">
                       <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-4">
                         <Users size={24} />
                       </div>
@@ -834,7 +834,7 @@ export default function Home() {
                         آلاف الطلاب يبحثون يومياً عن سكنات جامعة النجاح
                       </p>
                     </div>
-                    <div className="bg-slate-50 border border-slate-200 p-8 rounded-[2.5rem] hover:border-primary/30 transition-all sm:translate-x-4">
+                    <div className="bg-slate-50 border border-slate-200 p-4 rounded-[1.5rem] hover:border-primary/30 transition-all sm:translate-x-4">
                       <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-4">
                         <ShieldCheck size={24} />
                       </div>
@@ -846,8 +846,8 @@ export default function Home() {
                       </p>
                     </div>
                   </div>
-                  <div className="space-y-6 mt-12">
-                    <div className="bg-premium-gradient p-8 rounded-[2.5rem] shadow-2xl">
+                  <div className="space-y-3 mt-4">
+                    <div className="bg-premium-gradient p-4 rounded-[1.5rem] shadow-2xl">
                       <h4 className="text-white font-black text-3xl mb-2">
                         100%
                       </h4>
@@ -855,7 +855,7 @@ export default function Home() {
                         نسبة إشغال سنوية
                       </p>
                     </div>
-                    <div className="bg-white border border-slate-200 p-8 rounded-[2.5rem] hover:border-primary/30 transition-all sm:-translate-x-4">
+                    <div className="bg-white border border-slate-200 p-4 rounded-[1.5rem] hover:border-primary/30 transition-all sm:-translate-x-4">
                       <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-4">
                         <Building2 size={24} />
                       </div>
@@ -878,11 +878,11 @@ export default function Home() {
       <PartnersStrip />
 
       {/* Footer */}
-      <footer className="bg-white py-8 border-t border-slate-200">
+      <footer className="bg-white py-6 border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-4 gap-6 mb-8">
+          <div className="grid md:grid-cols-4 gap-6 mb-4">
             <div className="col-span-2">
-              <div className="flex items-center gap-3 mb-8">
+              <div className="flex items-center gap-3 mb-4">
                 <div className="relative w-20 h-20 overflow-hidden rounded-2xl bg-white border border-slate-100 shadow-sm flex items-center justify-center p-1">
                   <Image
                     src="/logo.png"
@@ -919,7 +919,7 @@ export default function Home() {
             </div>
 
             <div>
-              <h4 className="font-bold mb-8 text-slate-900 uppercase tracking-wider">
+              <h4 className="font-bold mb-4 text-slate-900 uppercase tracking-wider">
                 الأقسام
               </h4>
               <ul className="space-y-4">
@@ -975,10 +975,10 @@ export default function Home() {
             </div>
 
             <div>
-              <h4 className="font-bold mb-8 text-slate-900 uppercase tracking-wider">
+              <h4 className="font-bold mb-4 text-slate-900 uppercase tracking-wider">
                 تواصل معنا
               </h4>
-              <ul className="space-y-6 text-slate-600 font-bold">
+              <ul className="space-y-3 text-slate-600 font-bold">
                 <li className="flex items-center gap-4 text-sm">
                   <MapPin size={20} className="text-primary" /> فلسطين، نابلس،
                   شارع رفيديا الرئيسي

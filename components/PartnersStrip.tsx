@@ -31,9 +31,9 @@ export default function PartnersStrip() {
   if (partners.length === 0) return null;
 
   return (
-    <section className="py-16 px-6 bg-slate-50 dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800 overflow-hidden">
+    <section className="py-6 px-4 bg-slate-50 dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800 overflow-hidden">
       <div className="max-w-7xl mx-auto">
-        <div className="flex items-center justify-between mb-10">
+        <div className="flex items-center justify-between mb-4">
           <Link
             href="/nearby-services"
             className="text-primary font-black text-sm flex items-center gap-2 hover:gap-3 transition-all"
