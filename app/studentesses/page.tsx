@@ -5,7 +5,7 @@ import ListingBrowser from "@/components/ListingBrowser";
 export default function StudentessesPage() {
   return (
     <ListingBrowser
-      eyebrow="Safe Housing"
+      eyebrow="سكن طالبات"
       title={
         <>
           سكن <span className="text-pink-600">الطالبات</span>

@@ -518,7 +518,7 @@ export default function ListingDetails({
             )}
 
             {/* Owner Section */}
-            <div className="bg-premium-gradient p-10 rounded-[3rem] shadow-2xl shadow-orange-600/30 text-white relative overflow-hidden mb-12">
+            <div className="bg-premium-gradient p-8 md:p-10 rounded-[2rem] shadow-[0_24px_50px_-24px_rgba(20,102,124,0.55)] text-white relative overflow-hidden mb-12">
               <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 blur-3xl rounded-full -translate-y-1/2 translate-x-1/2"></div>
               <div className="flex items-center gap-6 mb-10 relative z-10">
                 <div className="w-24 h-24 rounded-[2rem] bg-slate-100 overflow-hidden ring-4 ring-white/20 shadow-inner">

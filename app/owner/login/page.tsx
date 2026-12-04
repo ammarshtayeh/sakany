@@ -72,7 +72,7 @@ export default function OwnerLoginPage() {
       <div className="hidden md:flex md:w-1/2 bg-premium-gradient relative overflow-hidden items-center justify-center p-12">
         <div className="absolute inset-0 bg-primary/20 backdrop-blur-3xl" />
         <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-orange-500/20 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/2" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-accent/15 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/2" />
 
         <div className="relative z-10 max-w-lg text-right">
           <Link href="/" className="inline-flex items-center gap-4 mb-12 group">

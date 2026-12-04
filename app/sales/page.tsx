@@ -5,7 +5,7 @@ import ListingBrowser from "@/components/ListingBrowser";
 export default function SalesPage() {
   return (
     <ListingBrowser
-      eyebrow="Property Sales"
+      eyebrow="عقارات للبيع"
       title={
         <>
           عقارات <span className="text-gradient">للبيع</span>

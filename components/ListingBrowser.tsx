@@ -184,9 +184,9 @@ export default function ListingBrowser({
           <div>
             <div className="flex items-center gap-3 text-primary font-black mb-4">
               <Compass size={24} />
-              <span className="uppercase tracking-[0.3em] text-sm italic">{eyebrow}</span>
+              <span className="text-sm font-black">{eyebrow}</span>
             </div>
-            <h1 className="text-5xl md:text-7xl font-black text-slate-900 dark:text-foreground leading-tight">
+            <h1 className="text-4xl md:text-6xl font-black text-slate-900 dark:text-foreground leading-tight">
               {title}
             </h1>
             <p className="text-slate-600 dark:text-slate-400 max-w-xl text-lg mt-4 font-bold leading-relaxed">
@@ -204,7 +204,7 @@ export default function ListingBrowser({
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder="ابحث بالمدينة أو الحي أو الجامعة"
-                className="w-full pr-14 pl-6 py-5 rounded-[1.5rem] border border-slate-200 dark:border-slate-800 bg-white dark:bg-card text-slate-900 dark:text-foreground placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/5 outline-none transition-all font-bold text-lg shadow-sm"
+                className="w-full pr-14 pl-6 py-4 md:py-5 rounded-2xl border border-border bg-white dark:bg-card text-slate-900 dark:text-foreground placeholder:text-slate-400 focus:border-primary outline-none transition-all font-bold text-base md:text-lg shadow-sm"
               />
             </div>
             <button
@@ -392,9 +392,12 @@ export default function ListingBrowser({
             ))
           )}
           {!isLoading && listings.length === 0 && (
-            <div className="col-span-full py-40 text-center opacity-30">
-              <Compass size={80} className="mb-6 mx-auto" />
-              <p className="text-3xl font-black text-slate-900">{emptyText}</p>
+            <div className="col-span-full rounded-[1.75rem] border border-dashed border-border bg-white px-6 py-16 text-center shadow-[0_16px_36px_-28px_rgba(16,32,39,0.4)]">
+              <Compass size={48} className="mb-5 mx-auto text-primary" />
+              <p className="text-2xl font-black text-slate-900">{emptyText}</p>
+              <p className="mt-3 text-sm font-bold text-slate-500">
+                جرّب توسيع البحث أو تصفير الفلاتر
+              </p>
             </div>
           )}
         </div>

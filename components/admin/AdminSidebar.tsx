@@ -120,7 +120,7 @@ export default function AdminSidebar({
                     }}
                     className={`w-full flex items-center justify-between px-6 py-4 rounded-2xl transition-all font-black text-sm ${
                       activeTab === item.id
-                        ? "bg-orange-600 text-white shadow-2xl shadow-orange-600/30"
+                        ? "bg-primary text-white shadow-lg shadow-primary/25"
                         : "text-slate-500 hover:bg-white/5 hover:text-white"
                     }`}
                   >

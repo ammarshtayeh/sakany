@@ -83,9 +83,7 @@ export default function ListingCard({ listing }: ListingCardProps) {
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      whileHover={{ y: -8, scale: 1.02 }}
-      transition={{ duration: 0.4, ease: "easeOut" }}
-      className={`group bg-white dark:bg-card border border-slate-200/60 dark:border-border rounded-[2.5rem] overflow-hidden hover:border-primary/40 transition-all shadow-xl shadow-slate-200/30 dark:shadow-black/20 hover:shadow-2xl hover:shadow-primary/10 ${
+      className={`group bg-white dark:bg-card border border-border rounded-[1.75rem] overflow-hidden hover:border-primary/40 transition-all shadow-[0_16px_36px_-24px_rgba(16,32,39,0.45)] hover:-translate-y-1 ${
         isStudentesses ? "theme-pink" : ""
       }`}
     >
@@ -109,7 +107,7 @@ export default function ListingCard({ listing }: ListingCardProps) {
             >
               {badgeLabel}
             </span>
-            <span className="px-4 py-1.5 bg-white/40 backdrop-blur-md border border-white/20 rounded-xl text-[10px] font-black text-slate-900 uppercase tracking-widest">
+            <span className="px-4 py-1.5 bg-white/90 border border-white rounded-xl text-[10px] font-black text-slate-900">
               {listing.status === "available" ? "متاح" : "محجوز"}
             </span>
           </div>
@@ -203,15 +201,15 @@ export default function ListingCard({ listing }: ListingCardProps) {
                 </div>
               )}
             </div>
-            <div className="text-slate-400 text-[8px] md:text-[10px] font-black uppercase tracking-tighter">
-              {listing.type}
+            <div className="text-slate-500 text-[10px] md:text-xs font-black">
+              {listing.type === "room" ? "غرفة" : listing.type === "studio" ? "استوديو" : "شقة"}
             </div>
           </div>
 
           <div className="flex items-center justify-between">
             <div className="flex flex-col">
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-widest">
-                السعر الشهري
+              <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold">
+                {propertyType === "property_sale" ? "سعر البيع" : "السعر الشهري"}
               </span>
               <span className="text-xl md:text-2xl font-black text-slate-900 dark:text-foreground">
                 {listing.price}{" "}

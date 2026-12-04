@@ -40,7 +40,7 @@ export default function OwnerActionModal({
             className="relative bg-white rounded-[3rem] p-8 md:p-12 max-w-2xl w-full shadow-2xl overflow-hidden border border-slate-100"
           >
             {/* Decoration */}
-            <div className="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-primary via-orange-400 to-primary" />
+            <div className="absolute top-0 inset-x-0 h-2 bg-premium-gradient" />
 
             <button
               onClick={onClose}

@@ -110,7 +110,7 @@ export default function SponsoredCard({ service, variant = "full" }: SponsoredCa
 
         {/* Discount Badge */}
         {service.discount && (
-          <div className="absolute top-4 left-4 bg-orange-500 text-white px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 shadow-lg shadow-orange-500/20">
+          <div className="absolute top-4 left-4 bg-accent text-white px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 shadow-lg">
             <Tag size={12} />
             {service.discount}
           </div>

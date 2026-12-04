@@ -27,7 +27,7 @@ export default function AdminAddListingModal({
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            className="relative bg-[#0d0d0d] border border-white/10 w-full max-w-2xl rounded-[3rem] p-10 shadow-2xl overflow-y-auto max-h-[90vh]"
+            className="relative bg-white border border-border w-full max-w-2xl rounded-[2rem] p-8 md:p-10 shadow-[0_24px_60px_-24px_rgba(16,32,39,0.45)] overflow-y-auto max-h-[90vh]"
           >
             <div className="flex justify-between items-center mb-8">
               <h3 className="text-3xl font-black text-slate-900">
@@ -57,7 +57,7 @@ export default function AdminAddListingModal({
                   <input
                     type="text"
                     placeholder="مثلاً: شقة فاخرة رفيديا"
-                    className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:border-orange-500 outline-none transition-all"
+                    className="w-full bg-slate-50 border border-border rounded-2xl px-6 py-4 text-slate-900 focus:border-primary outline-none transition-all"
                     required
                   />
                 </div>
@@ -68,7 +68,7 @@ export default function AdminAddListingModal({
                   <input
                     type="text"
                     placeholder="مثلاً: شارع تونس"
-                    className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:border-orange-500 outline-none transition-all"
+                    className="w-full bg-slate-50 border border-border rounded-2xl px-6 py-4 text-slate-900 focus:border-primary outline-none transition-all"
                     required
                   />
                 </div>
@@ -82,7 +82,7 @@ export default function AdminAddListingModal({
                   <input
                     type="number"
                     placeholder="1500"
-                    className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:border-orange-500 outline-none transition-all"
+                    className="w-full bg-slate-50 border border-border rounded-2xl px-6 py-4 text-slate-900 focus:border-primary outline-none transition-all"
                     required
                   />
                 </div>
@@ -91,7 +91,7 @@ export default function AdminAddListingModal({
                     الفئة
                   </label>
                   <select
-                    className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:border-orange-500 outline-none transition-all appearance-none"
+                    className="w-full bg-slate-50 border border-border rounded-2xl px-6 py-4 text-slate-900 focus:border-primary outline-none transition-all appearance-none"
                     required
                   >
                     <option value="students">طلاب</option>
@@ -103,7 +103,7 @@ export default function AdminAddListingModal({
                     النوع
                   </label>
                   <select
-                    className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:border-orange-500 outline-none transition-all appearance-none"
+                    className="w-full bg-slate-50 border border-border rounded-2xl px-6 py-4 text-slate-900 focus:border-primary outline-none transition-all appearance-none"
                     required
                   >
                     <option value="apartment">شقة</option>
@@ -120,13 +120,13 @@ export default function AdminAddListingModal({
                 <textarea
                   placeholder="اكتب تفاصيل العقار هنا..."
                   rows={4}
-                  className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:border-orange-500 outline-none transition-all"
+                  className="w-full bg-slate-50 border border-border rounded-2xl px-6 py-4 text-slate-900 focus:border-primary outline-none transition-all"
                   required
                 ></textarea>
               </div>
 
-              <div className="p-8 border-2 border-dashed border-white/10 rounded-[2.5rem] flex flex-col items-center justify-center gap-4 hover:border-orange-500/50 transition-all cursor-pointer group">
-                <div className="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center text-slate-500 group-hover:text-orange-500 transition-colors">
+              <div className="p-8 border-2 border-dashed border-border rounded-[2rem] flex flex-col items-center justify-center gap-4 hover:border-primary/50 transition-all cursor-pointer group bg-slate-50">
+                <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-slate-500 group-hover:text-primary transition-colors">
                   <ImageIcon size={32} />
                 </div>
                 <p className="text-slate-500 font-bold">

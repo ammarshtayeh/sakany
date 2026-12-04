@@ -5,7 +5,7 @@ import ListingBrowser from "@/components/ListingBrowser";
 export default function StudentsPage() {
   return (
     <ListingBrowser
-      eyebrow="Explore Nablus Housing"
+      eyebrow="سكن طلابي"
       title={
         <>
           سكن <span className="text-gradient">الشباب</span>

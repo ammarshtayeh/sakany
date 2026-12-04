@@ -195,7 +195,7 @@ export default function Navbar() {
       <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ease-in-out ${
           scrolled
-            ? "top-4 mx-auto w-[95%] max-w-7xl rounded-3xl bg-white/80 backdrop-blur-2xl border border-white/20 py-2 shadow-[0_20px_50px_rgba(0,0,0,0.1)]"
+            ? "top-4 mx-auto w-[94%] max-w-7xl rounded-3xl bg-white/90 backdrop-blur-xl border border-white py-2 shadow-[0_16px_40px_-24px_rgba(16,32,39,0.45)]"
             : "top-0 w-full bg-white/0 backdrop-blur-none py-6"
         }`}
       >

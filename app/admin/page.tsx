@@ -207,7 +207,7 @@ export default function AdminDashboard() {
         onLogout={handleLogout}
       />
 
-      <main className="flex-1 overflow-y-auto bg-slate-50/50">
+      <main className="flex-1 overflow-y-auto">
         <AdminHeader
           searchQuery={searchQuery}
           listings={listings}
