@@ -1,23 +1,21 @@
 "use client";
 
 import { use, useState, useEffect } from "react";
-import { mockListings, Listing } from "@/data/mockData";
-import { getListingById, addListingReview, incrementListingViews, incrementListingContacts } from "@/lib/firestore-service";
+import { Listing } from "@/data/mockData";
+import { getListingById, getListings, addListingReview, incrementListingViews, incrementListingContacts } from "@/lib/firestore-service";
+import { cityName, universityName } from "@/data/locations";
+import { listingPropertyType, propertyTypeLabel } from "@/data/propertyTypes";
 import { auth } from "@/lib/firebase";
 import { onAuthStateChanged } from "firebase/auth";
+import { isAdminUser } from "@/lib/auth-service";
 import {
   Building2,
   MapPin,
   ShieldCheck,
-  Users,
-  ArrowRight,
   Phone,
   Camera,
-  CheckCircle2,
   Wifi,
   Wind,
-  Car,
-  User,
   MessageSquare,
   Bed,
   Bath,
@@ -57,6 +55,7 @@ export default function ListingDetails({
 }) {
   const { id } = use(params);
   const [listing, setListing] = useState<Listing | null>(null);
+  const [similarListings, setSimilarListings] = useState<Listing[]>([]);
   const [nearbyServices, setNearbyServices] = useState<NearbyService[]>([]);
   const [servicesLoading, setServicesLoading] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
@@ -68,18 +67,36 @@ export default function ListingDetails({
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
   useEffect(() => {
-    const isLocalAdmin = localStorage.getItem("local_admin") === "true";
-    if (isLocalAdmin) {
-      setIsAdmin(true);
+    if (!auth) {
       return;
     }
 
-    if (auth) {
-      const unsubscribe = onAuthStateChanged(auth as any, (user) => {
-        setIsAdmin(user?.email === "ammar.shtayeh@gmail.com");
-      });
-      return () => unsubscribe();
-    }
+    let isMounted = true;
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        if (isMounted) {
+          setIsAdmin(false);
+        }
+        return;
+      }
+
+      try {
+        const userIsAdmin = await isAdminUser(user);
+        if (isMounted) {
+          setIsAdmin(userIsAdmin);
+        }
+      } catch (error) {
+        console.error("Failed to read admin role:", error);
+        if (isMounted) {
+          setIsAdmin(false);
+        }
+      }
+    });
+
+    return () => {
+      isMounted = false;
+      unsubscribe();
+    };
   }, []);
 
   // Fetch nearby services for "قريب منك" section
@@ -100,11 +117,20 @@ export default function ListingDetails({
   useEffect(() => {
     async function loadListing() {
       setIsLoading(true);
-      const data = await getListingById(id);
-      setListing(data);
-      setIsLoading(false);
-      if (data) {
-        incrementListingViews(id);
+      try {
+        const data = await getListingById(id);
+        setListing(data);
+        if (data) {
+          const related = await getListings({
+            propertyType: listingPropertyType(data.propertyType),
+          });
+          setSimilarListings(related.filter((item) => item.id !== data.id).slice(0, 3));
+          incrementListingViews(id);
+        } else {
+          setSimilarListings([]);
+        }
+      } finally {
+        setIsLoading(false);
       }
     }
     loadListing();
@@ -164,9 +190,7 @@ export default function ListingDetails({
   if (!listing) return notFound();
 
   const isStudentesses = listing.category === "studentesses";
-  const similarListings = mockListings
-    .filter((l) => l.category === listing.category && l.id !== listing.id)
-    .slice(0, 3);
+  const propertyType = listingPropertyType(listing.propertyType);
 
   const averageRating = listing.reviews?.length
     ? listing.reviews.reduce((acc, r) => acc + r.rating, 0) /
@@ -361,7 +385,20 @@ export default function ListingDetails({
                   <MapPin size={20} className="text-primary" />
                   <span className="font-bold text-sm">{listing.location}</span>
                 </div>
-                {listing.nearbyCollege && (
+                <div className="flex items-center gap-2 text-slate-500 bg-white dark:bg-slate-900/50 self-start px-4 py-2 rounded-xl border border-slate-200 dark:border-border shadow-sm">
+                  <span className="font-bold text-sm">{propertyTypeLabel(propertyType)}</span>
+                </div>
+                {cityName(listing.city) && (
+                  <div className="flex items-center gap-2 text-slate-500 bg-white dark:bg-slate-900/50 self-start px-4 py-2 rounded-xl border border-slate-200 dark:border-border shadow-sm">
+                    <span className="font-bold text-sm">{cityName(listing.city)}</span>
+                  </div>
+                )}
+                {universityName(listing.university) && (
+                  <div className="flex items-center gap-2 text-slate-500 bg-white dark:bg-slate-900/50 self-start px-4 py-2 rounded-xl border border-slate-200 dark:border-border shadow-sm">
+                    <span className="font-bold text-sm">{universityName(listing.university)}</span>
+                  </div>
+                )}
+                {propertyType === "student_housing" && listing.nearbyCollege && (
                   <div className="flex items-center gap-2 text-slate-500 bg-white dark:bg-slate-900/50 self-start px-4 py-2 rounded-xl border border-slate-200 dark:border-border shadow-sm">
                     <span className="font-bold text-sm">{getProximityText(listing.nearbyCollege)}</span>
                   </div>
@@ -373,7 +410,7 @@ export default function ListingDetails({
               <div className="bg-white p-8 rounded-[2.5rem] border border-slate-200 relative overflow-hidden group shadow-sm">
                 <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 blur-3xl rounded-full"></div>
                 <p className="text-slate-500 text-xs font-black uppercase tracking-widest mb-2">
-                  السعر الشهري
+                  {propertyType === "property_sale" ? "سعر البيع" : "السعر الشهري"}
                 </p>
                 <p className="text-4xl font-black text-slate-900">
                   {listing.price}{" "}

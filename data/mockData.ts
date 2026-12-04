@@ -31,24 +31,40 @@ export interface Review {
   date: string;
 }
 
+export type PropertyType =
+  | "student_housing"
+  | "apartment_rental"
+  | "property_sale";
+
+export type SaleKind = "apartment" | "villa" | "land" | "building";
+
 export interface Listing {
   id: string;
   title: string;
   description: string;
   price: number;
   location: string;
-  category: "students" | "studentesses";
+  category?: "students" | "studentesses";
   image: string;
   images?: string[];
   features: string[];
   type: "apartment" | "room" | "studio";
+  propertyType?: PropertyType;
+  city?: string;
+  university?: string;
   status: "available" | "booked";
   isPending: boolean;
   ownerName: string;
   ownerPhone: string;
+  ownerUid?: string;
   ownerEmail?: string;
   beds?: number;
   bathrooms?: number;
+  bedrooms?: number;
+  furnished?: boolean;
+  floor?: number | null;
+  saleKind?: SaleKind;
+  negotiable?: boolean;
   sqft?: number;
   nearbyCollege?: "new_campus" | "old_campus" | "medical_campus" | "academy";
   reviews?: Review[];

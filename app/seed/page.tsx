@@ -17,10 +17,14 @@ export default function SeedPage() {
       for (const listing of mockListings) {
         // Remove ID as Firestore generates it
         const { id, ...listingData } = listing;
+        void id;
 
         // Ensure images array exists (addListing requires it)
         const dataToUpload = {
           ...listingData,
+          propertyType: listingData.propertyType ?? "student_housing",
+          city: listingData.city ?? "nablus",
+          university: listingData.university ?? "najah",
           images: listingData.images || [listingData.image],
         };
 
@@ -68,7 +72,7 @@ export default function SeedPage() {
           <div className="mt-8 bg-slate-900 text-green-400 p-6 rounded-xl font-mono text-sm max-h-96 overflow-y-auto">
             {log.length === 0 ? (
               <span className="text-slate-500">
-                // Logs will appear here...
+                {"// Logs will appear here..."}
               </span>
             ) : (
               log.map((entry, i) => <div key={i}>{entry}</div>)

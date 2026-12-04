@@ -3,13 +3,11 @@
 import Link from "next/link";
 import Image from "next/image";
 import {
-  Building2,
   Menu,
   X,
   Phone,
   Globe,
   Users,
-  Search,
   Download,
   Home,
   LayoutDashboard,
@@ -23,6 +21,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import OwnerActionModal from "./OwnerActionModal";
 import { auth } from "@/lib/firebase";
 import { onAuthStateChanged, signOut } from "firebase/auth";
+import type { User } from "firebase/auth";
+import { isAdminUser } from "@/lib/auth-service";
 
 interface BeforeInstallPromptEvent extends Event {
   readonly platforms: string[];
@@ -33,6 +33,10 @@ interface BeforeInstallPromptEvent extends Event {
   prompt(): Promise<void>;
 }
 
+interface NavigatorWithStandalone extends Navigator {
+  readonly standalone?: boolean;
+}
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -40,22 +44,26 @@ export default function Navbar() {
     useState<BeforeInstallPromptEvent | null>(null);
   const [showIOSGuide, setShowIOSGuide] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
+  const [isAndroid, setIsAndroid] = useState(false);
+  const [isStandalone, setIsStandalone] = useState(false);
   const [isOwnerModalOpen, setIsOwnerModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<"rent" | "sale">("rent");
-  const [currentUser, setCurrentUser] = useState<any>(null);
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
     const storedTheme = localStorage.getItem("theme");
     const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    if (storedTheme === "dark" || (!storedTheme && systemPrefersDark)) {
+    const shouldUseDark = storedTheme === "dark" || (!storedTheme && systemPrefersDark);
+
+    if (shouldUseDark) {
       document.documentElement.classList.add("dark");
-      setIsDark(true);
     } else {
       document.documentElement.classList.remove("dark");
-      setIsDark(false);
     }
+
+    window.setTimeout(() => setIsDark(shouldUseDark), 0);
   }, []);
 
   const toggleTheme = () => {
@@ -71,32 +79,40 @@ export default function Navbar() {
   };
 
   useEffect(() => {
-    // Check local fallback auth first
-    const isLocalAdmin = localStorage.getItem("local_admin") === "true";
-    const isLocalOwner = localStorage.getItem("local_owner") === "true";
-    
-    if (isLocalAdmin) {
-      setCurrentUser({ email: "ammar.shtayeh@gmail.com" });
-      setIsAdmin(true);
-    } else if (isLocalOwner) {
-      setCurrentUser({ email: "owner@sakannu.com" });
-      setIsAdmin(false);
+    if (!auth) {
+      return;
     }
 
-    if (auth) {
-      const unsubscribe = onAuthStateChanged(auth as any, (user) => {
-        if (user) {
-          setCurrentUser(user);
-          setIsAdmin(user.email === "ammar.shtayeh@gmail.com");
-        } else {
-          if (!isLocalAdmin && !isLocalOwner) {
-            setCurrentUser(null);
-            setIsAdmin(false);
-          }
+    let isMounted = true;
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+      if (!isMounted) {
+        return;
+      }
+
+      setCurrentUser(user);
+
+      if (!user) {
+        setIsAdmin(false);
+        return;
+      }
+
+      try {
+        const userIsAdmin = await isAdminUser(user);
+        if (isMounted) {
+          setIsAdmin(userIsAdmin);
         }
-      });
-      return () => unsubscribe();
-    }
+      } catch (error) {
+        console.error("Failed to read user role:", error);
+        if (isMounted) {
+          setIsAdmin(false);
+        }
+      }
+    });
+
+    return () => {
+      isMounted = false;
+      unsubscribe();
+    };
   }, []);
 
   useEffect(() => {
@@ -113,7 +129,16 @@ export default function Navbar() {
     const isIOSDevice =
       /iphone|ipad|ipod/.test(userAgent) ||
       (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    setIsIOS(isIOSDevice);
+    const isAndroidDevice = /android/.test(userAgent);
+    const isStandaloneMode =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      Boolean((window.navigator as NavigatorWithStandalone).standalone);
+
+    window.setTimeout(() => {
+      setIsIOS(isIOSDevice);
+      setIsAndroid(isAndroidDevice);
+      setIsStandalone(isStandaloneMode);
+    }, 0);
 
     const handleBeforeInstallPrompt = (e: Event) => {
       e.preventDefault();
@@ -139,7 +164,7 @@ export default function Navbar() {
     localStorage.removeItem("local_admin");
     localStorage.removeItem("local_owner");
     if (auth) {
-      signOut(auth as any);
+      void signOut(auth);
     }
     setCurrentUser(null);
     setIsAdmin(false);
@@ -159,6 +184,8 @@ export default function Navbar() {
     { name: "الرئيسية", href: "/" },
     { name: "سكن الشباب", href: "/students" },
     { name: "سكن الطالبات", href: "/studentesses" },
+    { name: "شقق للإيجار", href: "/rentals" },
+    { name: "عقارات للبيع", href: "/sales" },
     { name: "شريك سكن", href: "/roommate" },
     { name: "الخدمات القريبة", href: "/nearby-services" },
   ];
@@ -433,10 +460,7 @@ export default function Navbar() {
                 )}
 
                 {/* PWA Install Button - Show more reliably */}
-                {(deferredPrompt ||
-                  isIOS ||
-                  /android/.test(window.navigator.userAgent.toLowerCase())) &&
-                  !(window.navigator as any).standalone && (
+                {(deferredPrompt || isIOS || isAndroid) && !isStandalone && (
                     <button
                       onClick={() => {
                         if (isIOS) {
@@ -546,7 +570,7 @@ export default function Navbar() {
                       2
                     </div>
                     <p className="flex-1 text-slate-700 font-bold text-sm">
-                      قم بالتمرير للأسفل واختر "إضافة إلى الشاشة الرئيسية" (Add
+                      قم بالتمرير للأسفل واختر &quot;إضافة إلى الشاشة الرئيسية&quot; (Add
                       to Home Screen).
                     </p>
                   </div>

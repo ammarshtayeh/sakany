@@ -12,22 +12,22 @@ import {
   Instagram,
   MapPin,
   ArrowRight,
-  UserPlus,
   GraduationCap,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import PartnersStrip from "@/components/PartnersStrip";
-import { mockListings, Ad } from "@/data/mockData";
+import { Ad, type Listing } from "@/data/mockData";
 import ListingCard from "@/components/ListingCard";
 import OwnerActionModal from "@/components/OwnerActionModal";
-import { getAds } from "@/lib/firestore-service";
+import { getAds, getListings } from "@/lib/firestore-service";
 import {
   generateOrganizationSchema,
   generateWebsiteSchema,
 } from "@/lib/schema";
 import { auth } from "@/lib/firebase";
-import { onAuthStateChanged } from "firebase/auth";
+import { onAuthStateChanged, signOut } from "firebase/auth";
+import { isAdminUser } from "@/lib/auth-service";
 
 export default function Home() {
   const organizationSchema = generateOrganizationSchema();
@@ -35,29 +35,60 @@ export default function Home() {
   const [isOwnerModalOpen, setIsOwnerModalOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [ads, setAds] = useState<Ad[]>([]);
+  const [homeListings, setHomeListings] = useState<Listing[]>([]);
 
   useEffect(() => {
-    const isLocalAdmin = localStorage.getItem("local_admin") === "true";
-    if (isLocalAdmin) {
-      setIsAdmin(true);
-    } else if (auth) {
-      const unsubscribe = onAuthStateChanged(auth, (user) => {
-        setIsAdmin(user?.email === "ammar.shtayeh@gmail.com");
-      });
-      // Do not return unsubscribe directly if we have other actions, we store it to cleanup
-      const cleanAuth = () => unsubscribe();
-      // Keep cleanup reference
-    }
+    let isMounted = true;
+    const unsubscribe = auth
+      ? onAuthStateChanged(auth, async (user) => {
+          if (!user) {
+            if (isMounted) {
+              setIsAdmin(false);
+            }
+            return;
+          }
+
+          try {
+            const userIsAdmin = await isAdminUser(user);
+            if (isMounted) {
+              setIsAdmin(userIsAdmin);
+            }
+          } catch (error) {
+            console.error("Failed to read admin role:", error);
+            if (isMounted) {
+              setIsAdmin(false);
+            }
+          }
+        })
+      : undefined;
 
     const fetchAds = async () => {
       try {
         const fetched = await getAds();
-        setAds(fetched);
+        if (isMounted) {
+          setAds(fetched);
+        }
       } catch (err) {
         console.error("Failed to fetch ads", err);
       }
     };
+    const fetchListings = async () => {
+      try {
+        const fetched = await getListings();
+        if (isMounted) {
+          setHomeListings(fetched);
+        }
+      } catch (err) {
+        console.error("Failed to fetch listings", err);
+      }
+    };
     fetchAds();
+    fetchListings();
+
+    return () => {
+      isMounted = false;
+      unsubscribe?.();
+    };
   }, []);
 
   return (
@@ -78,7 +109,7 @@ export default function Home() {
           <div className="flex items-center gap-3 justify-center">
             <span className="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-ping"></span>
             <p className="font-bold text-sm md:text-base">
-              مرحباً بك عمار! أنت الآن مسجل كـ <span className="text-primary font-black">مدير الموقع (Admin)</span>.
+              أنت الآن مسجل كـ <span className="text-primary font-black">مدير الموقع (Admin)</span>.
             </p>
           </div>
           <div className="flex gap-4">
@@ -91,7 +122,9 @@ export default function Home() {
             <button
               onClick={() => {
                 localStorage.removeItem("local_admin");
-                if (auth) auth.signOut();
+                if (auth) {
+                  void signOut(auth);
+                }
                 setIsAdmin(false);
                 window.location.reload();
               }}
@@ -245,10 +278,12 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {ads.map((ad) => (
                 <div key={ad.id} className="relative overflow-hidden rounded-[2.5rem] bg-slate-900 group h-64 border border-slate-800 shadow-xl">
-                  <img
+                  <Image
                     src={ad.imageUrl}
                     alt={ad.title}
-                    className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-[1.5s]"
+                    fill
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="object-cover opacity-60 group-hover:scale-105 transition-transform duration-[1.5s]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
                   <div className="absolute inset-0 p-8 flex flex-col justify-end">
@@ -279,14 +314,13 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16 lg:mb-20">
             <h2 className="text-4xl lg:text-6xl font-black mb-6 text-slate-900 tracking-tight">
-              أقسام السكن في{" "}
+              أقسام العقارات في{" "}
               <span className="text-gradient underline decoration-primary/10 underline-offset-8">
                 نابلس
               </span>
             </h2>
             <p className="text-slate-600 max-w-2xl mx-auto text-lg px-4 font-bold">
-              سواء كنت تدرس في الحرم الجديد أو القديم، سكنو توفر لك المسكن
-              الأقرب لكليتك بأسعار منافسة وبالشيكل.
+              سكن طلابي، شقق للإيجار، وعقارات للبيع. اختر القسم المناسب وتصفَّ النتائج حسب المدينة والجامعة.
             </p>
           </div>
 
@@ -362,6 +396,62 @@ export default function Home() {
                 </Link>
               </div>
             </div>
+
+            <div className="group relative rounded-[3rem] overflow-hidden border border-white/5 bg-slate-900/50 hover:bg-slate-900 hover:border-primary/30 transition-all duration-500 p-2">
+              <div className="h-80 relative overflow-hidden rounded-[2.5rem]">
+                <div className="absolute top-6 left-6 z-20 bg-primary text-white px-5 py-2 rounded-xl text-sm font-black shadow-2xl flex items-center gap-2">
+                  <Building2 size={16} />
+                  استئجار شقق
+                </div>
+                <Image
+                  src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&q=80&w=800"
+                  alt="شقق للإيجار"
+                  fill
+                  className="object-cover group-hover:scale-110 transition-transform duration-1000"
+                />
+              </div>
+              <div className="p-8">
+                <h3 className="text-3xl font-black mb-4 text-slate-900">شقق للإيجار</h3>
+                <p className="text-slate-600 mb-8 leading-relaxed font-bold">
+                  شقق سكنية للإيجار الشهري في عدة مدن، مع صور وسعر ووسيلة تواصل مباشرة.
+                </p>
+                <Link
+                  href="/rentals"
+                  className="w-full flex items-center justify-between p-5 rounded-2xl border border-slate-200 bg-white hover:bg-primary hover:border-primary transition-all text-slate-900 hover:text-white font-black text-lg group/btn shadow-sm"
+                >
+                  عرض الشقق المتاحة
+                  <ArrowRight size={24} className="group-hover/btn:translate-x-1 transition-transform" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="group relative rounded-[3rem] overflow-hidden border border-white/5 bg-slate-900/50 hover:bg-slate-900 hover:border-emerald-500/30 transition-all duration-500 p-2">
+              <div className="h-80 relative overflow-hidden rounded-[2.5rem]">
+                <div className="absolute top-6 left-6 z-20 bg-emerald-600 text-white px-5 py-2 rounded-xl text-sm font-black shadow-2xl flex items-center gap-2">
+                  <Building2 size={16} />
+                  بيع عقارات
+                </div>
+                <Image
+                  src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&q=80&w=800"
+                  alt="عقارات للبيع"
+                  fill
+                  className="object-cover group-hover:scale-110 transition-transform duration-1000"
+                />
+              </div>
+              <div className="p-8">
+                <h3 className="text-3xl font-black mb-4 text-slate-900">عقارات للبيع</h3>
+                <p className="text-slate-600 mb-8 leading-relaxed font-bold">
+                  شقق وفلل وأراضٍ للبيع، مع السعر والموقع وبيانات التواصل في إعلان واحد.
+                </p>
+                <Link
+                  href="/sales"
+                  className="w-full flex items-center justify-between p-5 rounded-2xl border border-slate-200 bg-white hover:bg-emerald-600 hover:border-emerald-600 transition-all text-slate-900 hover:text-white font-black text-lg group/btn shadow-sm"
+                >
+                  عرض العقارات المعروضة
+                  <ArrowRight size={24} className="group-hover/btn:translate-x-1 transition-transform" />
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -372,31 +462,56 @@ export default function Home() {
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
             <div className="text-right">
               <h2 className="text-3xl lg:text-5xl font-black text-slate-900 mb-4 tracking-tight">
-                أحدث <span className="text-gradient">السكنات</span> المضافة
+                أحدث <span className="text-gradient">الإعلانات</span> المضافة
               </h2>
               <p className="text-slate-500 font-bold text-sm md:text-base">
-                استعرض مجموعة من أفضل الخيارات المتاحة حالياً في مدينة نابلس
+                سكن طلابي، شقق للإيجار، وعقارات للبيع من قاعدة البيانات مباشرة
               </p>
             </div>
-            <Link
-              href="/students"
-              className="group flex items-center gap-3 text-primary font-black text-lg hover:text-primary-700 transition-colors"
-            >
-              عرض الكل
-              <ArrowRight
-                size={24}
-                className="group-hover:translate-x-1 transition-transform"
-              />
-            </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {mockListings
-              .filter((l) => !l.isPending)
-              .slice(0, 3)
-              .map((listing) => (
-                <ListingCard key={listing.id} listing={listing} />
-              ))}
+          <div className="space-y-16">
+            {[
+              {
+                title: "سكن طلابي",
+                href: "/students",
+                items: homeListings
+                  .filter((listing) => (listing.propertyType ?? "student_housing") === "student_housing")
+                  .slice(0, 3),
+              },
+              {
+                title: "شقق للإيجار",
+                href: "/rentals",
+                items: homeListings
+                  .filter((listing) => listing.propertyType === "apartment_rental")
+                  .slice(0, 3),
+              },
+              {
+                title: "عقارات للبيع",
+                href: "/sales",
+                items: homeListings
+                  .filter((listing) => listing.propertyType === "property_sale")
+                  .slice(0, 3),
+              },
+            ].map((group) => (
+              <div key={group.title}>
+                <div className="flex justify-between items-center mb-8">
+                  <h3 className="text-2xl font-black text-slate-900">{group.title}</h3>
+                  <Link href={group.href} className="text-primary font-black">
+                    عرض القسم
+                  </Link>
+                </div>
+                {group.items.length > 0 ? (
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {group.items.map((listing) => (
+                      <ListingCard key={listing.id} listing={listing} />
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-slate-400 font-bold">لا توجد إعلانات منشورة في هذا القسم حالياً.</p>
+                )}
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -522,7 +637,7 @@ export default function Home() {
                     ))}
                 </div>
                 <p className="text-slate-700 font-bold italic mb-8 leading-relaxed">
-                  "{item.text}"
+                  {`"${item.text}"`}
                 </p>
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center font-black text-primary">
@@ -772,10 +887,6 @@ export default function Home() {
                 </li>
                 <li className="flex items-center gap-4 text-sm">
                   <Phone size={20} className="text-primary" /> 972595537190
-                </li>
-                <li className="flex items-center gap-4 text-sm">
-                  <Mail size={20} className="text-primary" />{" "}
-                  ammar.shtayeh@gmail.com
                 </li>
               </ul>
             </div>

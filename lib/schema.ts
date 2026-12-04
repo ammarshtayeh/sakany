@@ -96,7 +96,6 @@ export function generateOrganizationSchema() {
       "@type": "ContactPoint",
       telephone: "+970-59-553-7190",
       contactType: "Customer Service",
-      email: "ammar.shtayeh@gmail.com",
       availableLanguage: ["ar", "en"],
     },
     sameAs: [

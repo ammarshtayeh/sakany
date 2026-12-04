@@ -1,6 +1,7 @@
 "use client";
 
-import { Listing } from "@/data/mockData";
+import { listingPropertyType, propertyTypeLabel } from "@/data/propertyTypes";
+import type { Listing } from "@/data/mockData";
 import {
   MapPin,
   ArrowRight,
@@ -16,32 +17,48 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import StarRating from "./StarRating";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 interface ListingCardProps {
   listing: Listing;
 }
 
+function readFavoriteListings(): string[] {
+  if (typeof window === "undefined") {
+    return [];
+  }
+
+  const storedFavorites = localStorage.getItem("fav_listings");
+  if (!storedFavorites) {
+    return [];
+  }
+
+  const parsedFavorites: unknown = JSON.parse(storedFavorites);
+  return Array.isArray(parsedFavorites)
+    ? parsedFavorites.filter(
+        (favoriteId): favoriteId is string => typeof favoriteId === "string",
+      )
+    : [];
+}
+
 export default function ListingCard({ listing }: ListingCardProps) {
   const isStudentesses = listing.category === "studentesses";
-  const [isFavorite, setIsFavorite] = useState(false);
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const favs: string[] = JSON.parse(
-        localStorage.getItem("fav_listings") || "[]"
-      );
-      setIsFavorite(favs.includes(listing.id));
-    }
-  }, [listing.id]);
+  const propertyType = listingPropertyType(listing.propertyType);
+  const badgeLabel =
+    propertyType === "student_housing"
+      ? isStudentesses
+        ? "سكن طالبات"
+        : "سكن طلاب"
+      : propertyTypeLabel(propertyType);
+  const [isFavorite, setIsFavorite] = useState(() =>
+    readFavoriteListings().includes(listing.id),
+  );
 
   const toggleFavorite = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
     if (typeof window !== "undefined") {
-      const favs: string[] = JSON.parse(
-        localStorage.getItem("fav_listings") || "[]"
-      );
+      const favs = readFavoriteListings();
       let newFavs: string[];
       if (favs.includes(listing.id)) {
         newFavs = favs.filter((id) => id !== listing.id);
@@ -51,6 +68,7 @@ export default function ListingCard({ listing }: ListingCardProps) {
         setIsFavorite(true);
       }
       localStorage.setItem("fav_listings", JSON.stringify(newFavs));
+      window.dispatchEvent(new Event("fav_listings_changed"));
     }
   };
 
@@ -89,7 +107,7 @@ export default function ListingCard({ listing }: ListingCardProps) {
                   : "bg-primary/90 text-white"
               }`}
             >
-              {isStudentesses ? "سكن طالبات" : "سكن طلاب"}
+              {badgeLabel}
             </span>
             <span className="px-4 py-1.5 bg-white/40 backdrop-blur-md border border-white/20 rounded-xl text-[10px] font-black text-slate-900 uppercase tracking-widest">
               {listing.status === "available" ? "متاح" : "محجوز"}

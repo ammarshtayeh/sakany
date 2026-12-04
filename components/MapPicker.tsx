@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import {
   MapContainer,
   TileLayer,
@@ -65,21 +65,10 @@ export default function MapPicker({
     }
   };
 
-  // Fix for SSR: Only render map on client
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted)
-    return (
-      <div className="w-full h-[450px] bg-slate-100 rounded-[2.5rem] animate-pulse" />
-    );
-
   return (
     <div className="w-full h-[450px] relative rounded-[2.5rem] overflow-hidden border border-slate-200 shadow-xl bg-slate-50">
       <MapContainer
-        key={mounted ? "mounted" : "unmounted"}
+        key="map-picker"
         center={initialPos || nablusCenter}
         zoom={14}
         scrollWheelZoom={true}

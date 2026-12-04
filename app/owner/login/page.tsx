@@ -2,20 +2,20 @@
 
 import { useState } from "react";
 import {
-  Building2,
   Mail,
   Lock,
   ArrowRight,
   Github,
   Chrome,
   ShieldCheck,
-  ChevronRight,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { auth } from "@/lib/firebase";
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from "firebase/auth";
+import { FirebaseError } from "firebase/app";
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { getUserRole } from "@/lib/auth-service";
 
 export default function OwnerLoginPage() {
   const [email, setEmail] = useState("");
@@ -23,38 +23,47 @@ export default function OwnerLoginPage() {
   const [errorMessage, setErrorMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
+  const getLoginErrorMessage = (error: unknown) => {
+    if (error instanceof FirebaseError) {
+      if (
+        error.code === "auth/invalid-credential" ||
+        error.code === "auth/user-not-found" ||
+        error.code === "auth/wrong-password"
+      ) {
+        return "بيانات الدخول غير صحيحة. تأكد من البريد وكلمة المرور.";
+      }
+
+      if (error.code === "auth/too-many-requests") {
+        return "تم إيقاف المحاولة مؤقتاً بسبب محاولات كثيرة. جرّب بعد قليل.";
+      }
+    }
+
+    return "تعذر تسجيل الدخول من Firebase. حاول مرة أخرى.";
+  };
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     setErrorMessage("");
-    
-    // Strict block: Only admin email and password allowed
-    if (email !== "ammar.shtayeh@gmail.com" || password !== "ammarking") {
-      setErrorMessage("غير مصرح لك بالدخول. الدخول متاح فقط للمدير المسؤول.");
+
+    if (!auth) {
+      setErrorMessage("Firebase غير مهيأ حالياً. تأكد من إعدادات المشروع.");
       setIsLoading(false);
       return;
     }
 
-    // Direct login for admin
-    localStorage.setItem("local_admin", "true");
-    
-    if (auth) {
-      try {
-        console.log("Signing in admin to Firebase Auth...");
-        await signInWithEmailAndPassword(auth as any, email, password);
-      } catch (signInError: any) {
-        console.log("Firebase sign-in failed, attempting to seed admin account...", signInError.code);
-        // Try creating the account if it doesn't exist in Firebase Database
-        try {
-          await createUserWithEmailAndPassword(auth as any, email, password);
-          console.log("Admin account successfully seeded in Firebase Auth.");
-        } catch (createError) {
-          console.error("Failed to seed admin in Firebase Auth:", createError);
-        }
-      }
+    try {
+      const credentials = await signInWithEmailAndPassword(
+        auth,
+        email.trim(),
+        password,
+      );
+      const role = await getUserRole(credentials.user);
+      window.location.href = role === "admin" ? "/admin" : "/owner/dashboard";
+    } catch (error) {
+      setErrorMessage(getLoginErrorMessage(error));
+      setIsLoading(false);
     }
-    
-    window.location.href = "/admin";
   };
 
   return (

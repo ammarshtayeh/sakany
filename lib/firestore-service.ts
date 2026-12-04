@@ -11,190 +11,250 @@ import {
   deleteDoc,
   Timestamp,
   orderBy,
-  arrayUnion,
   increment,
+  type DocumentData,
 } from "firebase/firestore";
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { storage } from "./firebase";
-import { Listing, mockListings, mockRoommatePosts, RoommatePost, Review, Ad, mockAds, NearbyService, mockNearbyServices, BusinessRequest } from "@/data/mockData";
+import { Listing, mockRoommatePosts, RoommatePost, Review, Ad, mockAds, NearbyService, mockNearbyServices, BusinessRequest, type PropertyType } from "@/data/mockData";
+import { listingPropertyType } from "@/data/propertyTypes";
 
 
 export const COLLECTION_NAME = "listings";
 export const ROOMMATE_COLLECTION_NAME = "roommates";
+export const EVALUATIONS_COLLECTION = "evaluations";
 
-// Get all approved listings (optionally filtered by category)
-export async function getListings(
-  category?: "students" | "studentesses",
-): Promise<Listing[]> {
-  const getMockData = () => {
-    let list = mockListings.filter((l) => !l.isPending).map(l => ({ ...l }));
-    if (category) {
-      list = list.filter((l) => l.category === category);
-    }
-    if (typeof window !== "undefined") {
-      list.forEach((listing) => {
-        const statsStr = localStorage.getItem(`local_stats_${listing.id}`);
-        if (statsStr) {
-          const stats = JSON.parse(statsStr);
-          listing.viewsCount = (listing.viewsCount || 0) + (stats.views || 0);
-          listing.contactsCount = (listing.contactsCount || 0) + (stats.contacts || 0);
-        }
-      });
-    }
-    return list;
+export type ListingFilters = {
+  category?: "students" | "studentesses";
+  propertyType?: PropertyType;
+};
+
+function asListing(id: string, data: DocumentData): Listing {
+  const raw = data as Partial<Listing>;
+  return {
+    id,
+    title: raw.title ?? "",
+    description: raw.description ?? "",
+    price: Number(raw.price ?? 0),
+    location: raw.location ?? "",
+    category: raw.category,
+    image: raw.image ?? "",
+    images: raw.images,
+    features: Array.isArray(raw.features) ? raw.features : [],
+    type: raw.type ?? "apartment",
+    propertyType: listingPropertyType(raw.propertyType),
+    city: raw.city,
+    university: raw.university,
+    status: raw.status ?? "available",
+    isPending: Boolean(raw.isPending),
+    ownerName: raw.ownerName ?? "",
+    ownerPhone: raw.ownerPhone ?? "",
+    ownerUid: raw.ownerUid,
+    ownerEmail: raw.ownerEmail,
+    beds: raw.beds,
+    bathrooms: raw.bathrooms,
+    bedrooms: raw.bedrooms,
+    furnished: raw.furnished,
+    floor: raw.floor,
+    saleKind: raw.saleKind,
+    negotiable: raw.negotiable,
+    sqft: raw.sqft,
+    nearbyCollege: raw.nearbyCollege,
+    reviews: Array.isArray(raw.reviews) ? raw.reviews : [],
+    lat: raw.lat ?? null,
+    lng: raw.lng ?? null,
+    viewsCount: Number(raw.viewsCount ?? 0),
+    contactsCount: Number(raw.contactsCount ?? 0),
   };
+}
 
-  if (!db) return getMockData();
+function toReview(id: string, data: DocumentData): Review {
+  return {
+    id,
+    userName: String(data.userName ?? ""),
+    rating: Number(data.rating ?? 0),
+    comment: String(data.comment ?? ""),
+    date: String(data.date ?? ""),
+  };
+}
+
+async function attachEvaluations(listings: Listing[]): Promise<Listing[]> {
+  if (!db || listings.length === 0) {
+    return listings.map((listing) => ({ ...listing, reviews: listing.reviews ?? [] }));
+  }
 
   try {
-    let q = query(
+    const snapshot = await getDocs(collection(db, EVALUATIONS_COLLECTION));
+    const grouped = new Map<string, Review[]>();
+    snapshot.forEach((item) => {
+      const listingId = String(item.data().listingId ?? "");
+      const current = grouped.get(listingId) ?? [];
+      current.push(toReview(item.id, item.data()));
+      grouped.set(listingId, current);
+    });
+
+    return listings.map((listing) => {
+      const stored = grouped.get(listing.id) ?? [];
+      const seen = new Set(stored.map((review) => review.id));
+      const embedded = (listing.reviews ?? []).filter((review) => !seen.has(review.id));
+      return { ...listing, reviews: [...stored, ...embedded] };
+    });
+  } catch (error) {
+    console.error("Error fetching evaluations:", error);
+    return listings;
+  }
+}
+
+function matchesFilters(listing: Listing, filters: ListingFilters) {
+  if (
+    filters.propertyType &&
+    listingPropertyType(listing.propertyType) !== filters.propertyType
+  ) {
+    return false;
+  }
+  if (filters.category && listing.category !== filters.category) {
+    return false;
+  }
+  return true;
+}
+
+function resolveFilters(
+  categoryOrFilters?: "students" | "studentesses" | ListingFilters,
+): ListingFilters {
+  if (typeof categoryOrFilters === "string") {
+    return { category: categoryOrFilters, propertyType: "student_housing" };
+  }
+  return categoryOrFilters ?? {};
+}
+
+// Get all approved listings. Empty Firestore returns an empty list.
+export async function getListings(
+  categoryOrFilters?: "students" | "studentesses" | ListingFilters,
+): Promise<Listing[]> {
+  const filters = resolveFilters(categoryOrFilters);
+  if (!db) return [];
+
+  try {
+    let listingsQuery = query(
       collection(db, COLLECTION_NAME),
       where("isPending", "==", false),
     );
 
-    if (category) {
-      q = query(q, where("category", "==", category));
+    if (filters.category) {
+      listingsQuery = query(listingsQuery, where("category", "==", filters.category));
     }
 
-    const querySnapshot = await getDocs(q);
-    const firestoreListings = querySnapshot.docs.map((doc) => ({
-      id: doc.id,
-      ...doc.data(),
-    })) as Listing[];
+    const querySnapshot = await getDocs(listingsQuery);
+    const listings = querySnapshot.docs
+      .map((item) => asListing(item.id, item.data()))
+      .filter((listing) => matchesFilters(listing, filters));
 
-    if (firestoreListings.length > 0) {
-      // Append local reviews and stats to Firestore listings if any exist in localStorage
-      if (typeof window !== "undefined") {
-        firestoreListings.forEach((listing) => {
-          const local = localStorage.getItem(`local_reviews_${listing.id}`);
-          if (local) {
-            listing.reviews = [...(listing.reviews || []), ...JSON.parse(local)];
-          }
-          const statsStr = localStorage.getItem(`local_stats_${listing.id}`);
-          if (statsStr) {
-            const stats = JSON.parse(statsStr);
-            listing.viewsCount = (listing.viewsCount || 0) + (stats.views || 0);
-            listing.contactsCount = (listing.contactsCount || 0) + (stats.contacts || 0);
-          }
-        });
-      }
-      return firestoreListings;
-    }
-    return getMockData();
+    return attachEvaluations(listings);
   } catch (error) {
-    console.error("Error fetching listings from Firestore, falling back to mock data:", error);
-    return getMockData();
+    console.error("Error fetching listings from Firestore:", error);
+    return [];
+  }
+}
+
+export async function getOwnerListings(
+  ownerUid: string,
+  ownerEmail?: string | null,
+): Promise<Listing[]> {
+  if (!db) return [];
+
+  try {
+    const ownerListings = new Map<string, Listing>();
+    const ownerUidSnapshot = await getDocs(
+      query(collection(db, COLLECTION_NAME), where("ownerUid", "==", ownerUid)),
+    );
+
+    ownerUidSnapshot.docs.forEach((listingDoc) => {
+      ownerListings.set(listingDoc.id, asListing(listingDoc.id, listingDoc.data()));
+    });
+
+    if (ownerEmail) {
+      const ownerEmailSnapshot = await getDocs(
+        query(
+          collection(db, COLLECTION_NAME),
+          where("ownerEmail", "==", ownerEmail),
+        ),
+      );
+
+      ownerEmailSnapshot.docs.forEach((listingDoc) => {
+        ownerListings.set(
+          listingDoc.id,
+          asListing(listingDoc.id, listingDoc.data()),
+        );
+      });
+    }
+
+    return attachEvaluations([...ownerListings.values()]);
+  } catch (error) {
+    console.error("Error fetching owner listings from Firestore:", error);
+    return [];
   }
 }
 
 // Get all pending listings (for admin)
 export async function getPendingListings(): Promise<Listing[]> {
-  const getMockPending = () => mockListings.filter((l) => l.isPending);
-
-  if (!db) return getMockPending();
+  if (!db) return [];
 
   try {
-    const q = query(
+    const pendingQuery = query(
       collection(db, COLLECTION_NAME),
       where("isPending", "==", true),
     );
-    const querySnapshot = await getDocs(q);
-    const pending = querySnapshot.docs.map((doc) => ({
-      id: doc.id,
-      ...doc.data(),
-    })) as Listing[];
-
-    if (pending.length > 0) {
-      return pending;
-    }
-    return getMockPending();
+    const querySnapshot = await getDocs(pendingQuery);
+    return querySnapshot.docs.map((item) => asListing(item.id, item.data()));
   } catch (error) {
-    console.error("Error fetching pending listings, falling back to mock pending:", error);
-    return getMockPending();
+    console.error("Error fetching pending listings:", error);
+    return [];
   }
 }
 
 // Get single listing by ID
 export async function getListingById(id: string): Promise<Listing | null> {
-  const mockItem = mockListings.find((l) => l.id === id);
-  let listing: Listing | null = mockItem ? { ...mockItem } : null;
+  if (!db) return null;
 
-  if (!listing && db) {
-    try {
-      const docRef = doc(db, COLLECTION_NAME, id);
-      const docSnap = await getDoc(docRef);
-      if (docSnap.exists()) {
-        listing = { id: docSnap.id, ...docSnap.data() } as Listing;
-      }
-    } catch (error) {
-      console.error("Error fetching listing from Firestore:", error);
+  try {
+    const docSnap = await getDoc(doc(db, COLLECTION_NAME, id));
+    if (!docSnap.exists()) {
+      return null;
     }
+    const [listing] = await attachEvaluations([asListing(docSnap.id, docSnap.data())]);
+    return listing ?? null;
+  } catch (error) {
+    console.error("Error fetching listing from Firestore:", error);
+    return null;
   }
-
-  // If found, append reviews from localStorage if they exist
-  if (listing && typeof window !== "undefined") {
-    const local = localStorage.getItem(`local_reviews_${listing.id}`);
-    if (local) {
-      const localReviews = JSON.parse(local);
-      listing.reviews = [...(listing.reviews || []), ...localReviews];
-    }
-    const statsStr = localStorage.getItem(`local_stats_${listing.id}`);
-    if (statsStr) {
-      const stats = JSON.parse(statsStr);
-      listing.viewsCount = (listing.viewsCount || 0) + (stats.views || 0);
-      listing.contactsCount = (listing.contactsCount || 0) + (stats.contacts || 0);
-    }
-  }
-
-  return listing;
 }
 
-// Add a review to a listing
+// Add a review to the evaluations collection
 export async function addListingReview(
   listingId: string,
   review: Omit<Review, "id" | "date">,
 ): Promise<Review> {
-  const newReview: Review = {
-    ...review,
-    id: `rev_${Date.now()}`,
-    date: new Date().toISOString().split("T")[0],
-  };
-
   if (!db) {
-    if (typeof window !== "undefined") {
-      const local = localStorage.getItem(`local_reviews_${listingId}`);
-      const current = local ? JSON.parse(local) : [];
-      localStorage.setItem(`local_reviews_${listingId}`, JSON.stringify([...current, newReview]));
-    }
-    return newReview;
+    throw new Error("Firebase not initialized");
   }
 
-  try {
-    const docRef = doc(db, COLLECTION_NAME, listingId);
-    // Check if document exists first, if it's a mock document it might not exist in Firestore
-    const docSnap = await getDoc(docRef);
-    if (docSnap.exists()) {
-      await updateDoc(docRef, {
-        reviews: arrayUnion(newReview),
-      });
-    } else {
-      // If it's a mock listing ID that is not in Firestore, save it to localStorage
-      if (typeof window !== "undefined") {
-        const local = localStorage.getItem(`local_reviews_${listingId}`);
-        const current = local ? JSON.parse(local) : [];
-        localStorage.setItem(`local_reviews_${listingId}`, JSON.stringify([...current, newReview]));
-      }
-    }
-    return newReview;
-  } catch (error) {
-    console.error("Error adding review to Firestore, falling back to localStorage:", error);
-    if (typeof window !== "undefined") {
-      const local = localStorage.getItem(`local_reviews_${listingId}`);
-      const current = local ? JSON.parse(local) : [];
-      localStorage.setItem(`local_reviews_${listingId}`, JSON.stringify([...current, newReview]));
-    }
-    return newReview;
-  }
+  const date = new Date().toISOString().split("T")[0];
+  const docRef = await addDoc(collection(db, EVALUATIONS_COLLECTION), {
+    listingId,
+    userName: review.userName,
+    rating: review.rating,
+    comment: review.comment,
+    date,
+    createdAt: Timestamp.now(),
+  });
+
+  return {
+    id: docRef.id,
+    userName: review.userName,
+    rating: review.rating,
+    comment: review.comment,
+    date,
+  };
 }
 
 // Get all roommate posts
@@ -270,11 +330,18 @@ export async function addListing(
       "Adding listing to Firestore:",
       JSON.stringify(listing, null, 2),
     );
-    const docRef = await addDoc(collection(db, COLLECTION_NAME), {
-      ...listing,
-      createdAt: Timestamp.now(),
-      isPending: true, // Always pending initially
-    });
+    const payload = Object.fromEntries(
+      Object.entries({
+        ...listing,
+        propertyType: listingPropertyType(listing.propertyType),
+        features: listing.features ?? [],
+        viewsCount: 0,
+        contactsCount: 0,
+        createdAt: Timestamp.now(),
+        isPending: true,
+      }).filter(([, value]) => value !== undefined),
+    );
+    const docRef = await addDoc(collection(db, COLLECTION_NAME), payload);
     console.log("Listing added with ID:", docRef.id);
     return docRef.id;
   } catch (error) {
@@ -616,20 +683,12 @@ export async function deleteNearbyService(id: string): Promise<void> {
   }
 }
 
-// Increment listing views
+// Increment listing views on the listing document
 export async function incrementListingViews(id: string): Promise<void> {
-  if (typeof window !== "undefined") {
-    const statsStr = localStorage.getItem(`local_stats_${id}`);
-    const stats = statsStr ? JSON.parse(statsStr) : { views: 0, contacts: 0 };
-    stats.views += 1;
-    localStorage.setItem(`local_stats_${id}`, JSON.stringify(stats));
-  }
-
   if (!db) return;
 
   try {
-    const docRef = doc(db, COLLECTION_NAME, id);
-    await updateDoc(docRef, {
+    await updateDoc(doc(db, COLLECTION_NAME, id), {
       viewsCount: increment(1),
     });
   } catch (error) {
@@ -637,20 +696,12 @@ export async function incrementListingViews(id: string): Promise<void> {
   }
 }
 
-// Increment listing contacts
+// Increment listing contacts on the listing document
 export async function incrementListingContacts(id: string): Promise<void> {
-  if (typeof window !== "undefined") {
-    const statsStr = localStorage.getItem(`local_stats_${id}`);
-    const stats = statsStr ? JSON.parse(statsStr) : { views: 0, contacts: 0 };
-    stats.contacts += 1;
-    localStorage.setItem(`local_stats_${id}`, JSON.stringify(stats));
-  }
-
   if (!db) return;
 
   try {
-    const docRef = doc(db, COLLECTION_NAME, id);
-    await updateDoc(docRef, {
+    await updateDoc(doc(db, COLLECTION_NAME, id), {
       contactsCount: increment(1),
     });
   } catch (error) {

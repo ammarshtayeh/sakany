@@ -2,10 +2,9 @@
 
 import { useState, useMemo, useEffect } from "react";
 import { Listing } from "@/data/mockData";
-import { getListings } from "@/lib/firestore-service";
+import { getOwnerListings } from "@/lib/firestore-service";
 import {
   Building2,
-  Users,
   LayoutDashboard,
   PlusCircle,
   Settings,
@@ -14,9 +13,6 @@ import {
   Search,
   Bell,
   X,
-  Plus,
-  Image as ImageIcon,
-  MapPin,
   Menu,
   MessageSquare,
   TrendingUp,
@@ -26,6 +22,13 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { auth } from "@/lib/firebase";
 import { onAuthStateChanged, signOut } from "firebase/auth";
+import { getUserDisplayName, getUserInitials } from "@/lib/auth-service";
+
+type OwnerProfile = {
+  name: string;
+  initials: string;
+  email: string | null;
+};
 
 export default function OwnerDashboard() {
   const [activeTab, setActiveTab] = useState("overview");
@@ -33,6 +36,7 @@ export default function OwnerDashboard() {
   const [isLoading, setIsLoading] = useState(true);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [ownerProfile, setOwnerProfile] = useState<OwnerProfile | null>(null);
   const [hoveredData, setHoveredData] = useState<{
     title: string;
     views: number;
@@ -78,62 +82,72 @@ export default function OwnerDashboard() {
     [listings, totalViews, totalContacts],
   );
 
+  const visibleListings = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+
+    if (!query) {
+      return listings;
+    }
+
+    return listings.filter(
+      (listing) =>
+        listing.title.toLowerCase().includes(query) ||
+        listing.location.toLowerCase().includes(query),
+    );
+  }, [listings, searchQuery]);
+
+  const ownerName = ownerProfile?.name ?? "مالك";
+  const ownerInitials = ownerProfile?.initials ?? "م";
+
   const handleLogout = () => {
     localStorage.removeItem("local_admin");
     localStorage.removeItem("local_owner");
     if (auth) {
-      signOut(auth as any);
+      void signOut(auth);
     }
     window.location.href = "/";
   };
 
   // Fetch data & Auth check
   useEffect(() => {
-    const checkAuthAndFetch = async () => {
-      setIsLoading(true);
-      
-      const isLocalAdmin = localStorage.getItem("local_admin") === "true";
-      const isLocalOwner = localStorage.getItem("local_owner") === "true";
-      let isAuthed = isLocalAdmin || isLocalOwner;
+    let isMounted = true;
 
-      if (!isAuthed && auth) {
-        await new Promise<void>((resolve) => {
-          const unsubscribe = onAuthStateChanged(auth as any, (user) => {
-            if (user) {
-              isAuthed = true;
-            }
-            unsubscribe();
-            resolve();
-          });
-        });
-      }
+    if (!auth) {
+      window.location.href = "/owner/login";
+      return;
+    }
 
-      if (!isAuthed) {
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+      if (!user) {
         window.location.href = "/owner/login";
         return;
       }
 
+      setIsLoading(true);
+      setOwnerProfile({
+        name: getUserDisplayName(user),
+        initials: getUserInitials(user),
+        email: user.email,
+      });
+
       try {
-        const allListings = await getListings();
-        // Filter or seed: assign listings "1", "3", "5" as our owner properties for high-fidelity interactive dashboard charts!
-        const ownerListings = allListings.filter(
-          (l) => l.ownerEmail === "ammar.shtayeh@gmail.com" || l.ownerName === "عمار اشتية" || ["1", "3", "5"].includes(l.id)
-        ).map(l => ({
-          ...l,
-          ownerEmail: l.ownerEmail || "ammar.shtayeh@gmail.com",
-          ownerName: l.ownerName || "عمار اشتية",
-          viewsCount: l.viewsCount ?? (l.id === "1" ? 142 : l.id === "3" ? 88 : 65),
-          contactsCount: l.contactsCount ?? (l.id === "1" ? 34 : l.id === "3" ? 19 : 12),
-        }));
-        setListings(ownerListings);
+        const ownerListings = await getOwnerListings(user.uid, user.email);
+        if (isMounted) {
+          setListings(ownerListings);
+        }
       } catch (error) {
         console.error("Failed to fetch listings:", error);
       } finally {
-        setIsLoading(false);
+        if (isMounted) {
+          setIsLoading(false);
+        }
       }
-    };
+    });
 
-    checkAuthAndFetch();
+    return () => {
+      isMounted = false;
+      unsubscribe();
+    };
   }, []);
 
   return (
@@ -297,6 +311,8 @@ export default function OwnerDashboard() {
               />
               <input
                 type="text"
+                value={searchQuery}
+                onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder="ابحث في عقاراتك..."
                 className="bg-transparent border-none outline-none text-sm w-full text-slate-900 placeholder:text-slate-400 font-bold"
               />
@@ -309,20 +325,27 @@ export default function OwnerDashboard() {
             </button>
             <div className="flex items-center gap-5">
               <div className="text-left md:text-right hidden sm:block">
-                <p className="text-sm font-black text-slate-900">عمار اشتية</p>
+                <p className="text-sm font-black text-slate-900">{ownerName}</p>
                 <p className="text-[10px] text-slate-400 uppercase font-black tracking-tighter">
                   Property Owner
                 </p>
               </div>
               <div className="w-12 h-12 rounded-2xl bg-premium-gradient flex items-center justify-center font-black text-white shadow-xl shadow-primary/20">
-                AS
+                {ownerInitials}
               </div>
             </div>
           </div>
         </header>
 
         <div className="p-10 max-w-7xl mx-auto">
-          {activeTab === "overview" && (
+          {isLoading && (
+            <div className="py-28 flex flex-col items-center justify-center text-slate-500">
+              <div className="w-14 h-14 border-4 border-primary border-t-transparent rounded-full animate-spin mb-5" />
+              <p className="text-lg font-black">جاري تحميل عقاراتك من Firebase...</p>
+            </div>
+          )}
+
+          {!isLoading && activeTab === "overview" && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -330,7 +353,7 @@ export default function OwnerDashboard() {
             >
               <div className="flex justify-between items-center mb-10">
                 <h2 className="text-4xl font-black text-slate-900">
-                  أهلاً بك، <span className="text-primary">عمار</span> 👋
+                  أهلاً بك، <span className="text-primary">{ownerName}</span> 👋
                 </h2>
                 <div className="px-6 py-2 bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 rounded-xl text-sm font-black">
                   حساب موثق ✅
@@ -373,7 +396,7 @@ export default function OwnerDashboard() {
 
                   // Maximum value for scaling
                   const maxVal = Math.max(
-                    ...listings.flatMap((l) => [l.viewsCount || 0, l.contactsCount || 0]),
+                    ...visibleListings.flatMap((l) => [l.viewsCount || 0, l.contactsCount || 0]),
                     10
                   );
 
@@ -397,7 +420,7 @@ export default function OwnerDashboard() {
                         </div>
                       </div>
 
-                      {listings.length === 0 ? (
+                      {visibleListings.length === 0 ? (
                         <div className="h-64 flex items-center justify-center text-slate-400 font-bold text-lg dark:text-slate-500">
                           لا توجد عقارات نشطة بعد لعرض الإحصائيات.
                         </div>
@@ -445,8 +468,8 @@ export default function OwnerDashboard() {
                             })}
 
                             {/* Property Bar Groups */}
-                            {listings.map((listing, idx) => {
-                              const groupWidth = graphWidth / listings.length;
+                            {visibleListings.map((listing, idx) => {
+                              const groupWidth = graphWidth / visibleListings.length;
                               const innerGap = 4;
                               const barWidth = (groupWidth - innerGap * 3) / 2;
                               const xOffset = paddingLeft + idx * groupWidth + innerGap;
@@ -472,8 +495,7 @@ export default function OwnerDashboard() {
                                     fill="url(#viewsGrad)"
                                     rx={2}
                                     className="transition-all duration-300 cursor-pointer hover:brightness-110"
-                                    onMouseEnter={(e) => {
-                                      const rect = e.currentTarget.getBoundingClientRect();
+                                    onMouseEnter={() => {
                                       setHoveredData({
                                         title: listing.title,
                                         views: listing.viewsCount || 0,
@@ -494,8 +516,7 @@ export default function OwnerDashboard() {
                                     fill="url(#contactsGrad)"
                                     rx={2}
                                     className="transition-all duration-300 cursor-pointer hover:brightness-110"
-                                    onMouseEnter={(e) => {
-                                      const rect = e.currentTarget.getBoundingClientRect();
+                                    onMouseEnter={() => {
                                       setHoveredData({
                                         title: listing.title,
                                         views: listing.viewsCount || 0,
@@ -573,7 +594,7 @@ export default function OwnerDashboard() {
             </motion.div>
           )}
 
-          {activeTab === "my-listings" && (
+          {!isLoading && activeTab === "my-listings" && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -593,7 +614,7 @@ export default function OwnerDashboard() {
               </div>
 
               <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
-                {listings.map((listing) => (
+                {visibleListings.map((listing) => (
                   <div
                     key={listing.id}
                     className="bg-white border border-slate-200 p-8 rounded-[3rem] flex items-center gap-8 hover:border-primary/40 transition-all group shadow-sm"
@@ -642,7 +663,7 @@ export default function OwnerDashboard() {
             </motion.div>
           )}
 
-          {(activeTab === "messages" || activeTab === "settings") && (
+          {!isLoading && (activeTab === "messages" || activeTab === "settings") && (
             <div className="py-20 text-center opacity-30 flex flex-col items-center">
               <Settings size={64} className="mb-4 text-slate-400" />
               <p className="text-2xl font-black">قريباً في التحديث القادم</p>

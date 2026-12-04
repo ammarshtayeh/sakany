@@ -4,8 +4,7 @@ import { useState, useEffect, useMemo } from "react";
 import Navbar from "@/components/Navbar";
 import {
   Store, Utensils, Coffee, ShoppingBag, Sparkles,
-  Phone, ArrowRight, Tag, MessageSquare, Sparkle,
-  Star, Clock, Crown, Zap, Shield, Gift,
+  ArrowRight, Sparkle, Gift,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { getNearbyServices } from "@/lib/firestore-service";
@@ -46,7 +45,7 @@ export default function NearbyServicesPage() {
   // Sorted & filtered: Premium first → Featured → Basic → No tier
   const filteredServices = useMemo(() => {
     const tierOrder = { premium: 0, featured: 1, basic: 2 };
-    let list = services.filter((service) => {
+    const list = services.filter((service) => {
       if (activeCategory !== "all" && service.category !== activeCategory) return false;
       if (showOffersOnly && !service.studentOffer) return false;
       return true;

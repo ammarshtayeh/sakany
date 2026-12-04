@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sakannu.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "سكنو | منصة سكن طلاب جامعة النجاح الوطنية في نابلس",
   description:
     "أول منصة فلسطينية متخصصة في توفير السكنات الطلابية الآمنة لطلاب وطالبات جامعة النجاح في نابلس. سكنات موثقة بالقرب من الحرم الجديد والقديم والأكاديمية.",

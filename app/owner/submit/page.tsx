@@ -8,14 +8,14 @@ import {
   Image as ImageIcon,
   CheckCircle2,
   Info,
-  Phone,
-  User,
-  LayoutDashboard,
 } from "lucide-react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import { motion, AnimatePresence } from "framer-motion";
 import dynamic from "next/dynamic";
+import { auth } from "@/lib/firebase";
+import { onAuthStateChanged } from "firebase/auth";
+import type { User as FirebaseUser } from "firebase/auth";
 
 const MapPicker = dynamic(() => import("@/components/MapPicker"), {
   ssr: false,
@@ -27,11 +27,15 @@ const MapPicker = dynamic(() => import("@/components/MapPicker"), {
 });
 
 import { addListing, uploadImages } from "@/lib/firestore-service";
+import type { PropertyType, SaleKind } from "@/data/mockData";
+import { cities, universities } from "@/data/locations";
+import { propertyTypeOptions } from "@/data/propertyTypes";
 
 export default function OwnerSubmitPage() {
   const [step, setStep] = useState(1);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [currentUser, setCurrentUser] = useState<FirebaseUser | null>(null);
   const [locationCoords, setLocationCoords] = useState<{
     lat: number;
     lng: number;
@@ -39,15 +43,20 @@ export default function OwnerSubmitPage() {
   /* State for file upload */
   const [selectedImageFiles, setSelectedImageFiles] = useState<File[]>([]);
   const [imagePreviews, setImagePreviews] = useState<string[]>([]);
-  const [isUploading, setIsUploading] = useState(false);
-
   const [showMap, setShowMap] = useState(false);
 
   // Form states
   const [title, setTitle] = useState("");
   const [location, setLocation] = useState("");
+  const [propertyType, setPropertyType] = useState<PropertyType>("student_housing");
+  const [city, setCity] = useState("nablus");
+  const [university, setUniversity] = useState("");
   const [type, setType] = useState("apartment");
   const [category, setCategory] = useState("students");
+  const [bedrooms, setBedrooms] = useState("");
+  const [furnished, setFurnished] = useState(false);
+  const [saleKind, setSaleKind] = useState<SaleKind>("apartment");
+  const [negotiable, setNegotiable] = useState(false);
   const [description, setDescription] = useState("");
   const [price, setPrice] = useState("");
   const [sqft, setSqft] = useState("");
@@ -56,6 +65,14 @@ export default function OwnerSubmitPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    const ownerUser = currentUser ?? auth?.currentUser;
+
+    if (!ownerUser) {
+      alert("يرجى تسجيل الدخول من Firebase قبل إضافة عقار.");
+      window.location.href = "/owner/login";
+      return;
+    }
 
     // Comprehensive Validation
     if (
@@ -70,7 +87,7 @@ export default function OwnerSubmitPage() {
     }
 
     if (Number(price) <= 0) {
-      alert("يرجى إدخال سعر شهري صحيح.");
+      alert(propertyType === "property_sale" ? "يرجى إدخال سعر بيع صحيح." : "يرجى إدخال سعر شهري صحيح.");
       return;
     }
 
@@ -115,17 +132,31 @@ export default function OwnerSubmitPage() {
         description,
         price: Number(price),
         location,
-        category: category as "students" | "studentesses",
+        city,
+        university: university || undefined,
+        propertyType,
+        category:
+          propertyType === "student_housing"
+            ? (category as "students" | "studentesses")
+            : undefined,
         image: imageUrl,
-        images: uploadedUrls, // Store all images
-        features: ["ميزة 1", "ميزة 2"],
+        images: uploadedUrls,
+        features: [],
         type: type as "apartment" | "room" | "studio",
         status: "available",
         isPending: true,
         ownerName,
         ownerPhone,
+        ownerUid: ownerUser.uid,
+        ownerEmail: ownerUser.email ?? undefined,
         sqft: sqft ? Number(sqft) : undefined,
-        // vital fix: Firestore does not support 'undefined', use null instead
+        bedrooms:
+          propertyType === "apartment_rental" && bedrooms
+            ? Number(bedrooms)
+            : undefined,
+        furnished: propertyType === "apartment_rental" ? furnished : undefined,
+        saleKind: propertyType === "property_sale" ? saleKind : undefined,
+        negotiable: propertyType === "property_sale" ? negotiable : undefined,
         lat: locationCoords?.lat ?? null,
         lng: locationCoords?.lng ?? null,
       });
@@ -141,6 +172,14 @@ export default function OwnerSubmitPage() {
       setIsSubmitting(false);
     }
   };
+
+  useEffect(() => {
+    if (!auth) {
+      return;
+    }
+
+    return onAuthStateChanged(auth, setCurrentUser);
+  }, []);
 
   // Auto-redirect logic
   useEffect(() => {
@@ -221,10 +260,10 @@ export default function OwnerSubmitPage() {
             رجوع
           </Link>
           <h1 className="text-5xl font-black text-slate-900 mb-4">
-            أضف <span className="text-gradient">عقارك</span> للطلاب
+            أضف <span className="text-gradient">عقارك</span>
           </h1>
           <p className="text-slate-600 text-lg font-bold">
-            املأ البيانات التالية لتقديم طلب إدراج عقارك في المنصة
+            اختر نوع الإعلان أولاً، ثم عبّئ الحقول المناسبة له
           </p>
         </div>
 
@@ -256,6 +295,31 @@ export default function OwnerSubmitPage() {
                   exit={{ opacity: 0, x: -20 }}
                   className="space-y-8"
                 >
+                  <div className="space-y-3">
+                    <label className="text-sm font-black text-slate-500 uppercase tracking-widest px-2">
+                      نوع الإعلان
+                    </label>
+                    <div className="grid md:grid-cols-3 gap-3">
+                      {propertyTypeOptions.map((option) => (
+                        <button
+                          key={option.id}
+                          type="button"
+                          onClick={() => setPropertyType(option.id)}
+                          className={`rounded-2xl border px-4 py-4 text-right transition-all ${
+                            propertyType === option.id
+                              ? "border-primary bg-primary text-white"
+                              : "border-slate-200 bg-slate-50 text-slate-700"
+                          }`}
+                        >
+                          <span className="block font-black">{option.label}</span>
+                          <span className={`block text-xs font-bold mt-1 ${propertyType === option.id ? "text-white/80" : "text-slate-400"}`}>
+                            {option.description}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
                   <div className="grid md:grid-cols-2 gap-8">
                     <div className="space-y-3">
                       <label className="text-sm font-black text-slate-500 uppercase tracking-widest flex items-center gap-2 px-2">
@@ -274,7 +338,7 @@ export default function OwnerSubmitPage() {
                     <div className="space-y-3">
                       <label className="text-sm font-black text-slate-500 uppercase tracking-widest flex items-center gap-2 px-2">
                         <MapPin size={16} />
-                        الموقع في نابلس
+                        الموقع بالتفصيل
                       </label>
                       <input
                         type="text"
@@ -284,6 +348,39 @@ export default function OwnerSubmitPage() {
                         className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-5 focus:border-primary outline-none transition-all font-bold text-lg text-slate-900 shadow-sm"
                         required
                       />
+                    </div>
+                  </div>
+
+                  <div className="grid md:grid-cols-2 gap-8">
+                    <div className="space-y-3">
+                      <label className="text-sm font-black text-slate-500 uppercase tracking-widest px-2">المدينة</label>
+                      <select
+                        value={city}
+                        onChange={(e) => {
+                          setCity(e.target.value);
+                          setUniversity("");
+                        }}
+                        className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-5 focus:border-primary outline-none transition-all font-bold text-lg text-slate-900 appearance-none shadow-sm"
+                      >
+                        {cities.map((item) => (
+                          <option key={item.id} value={item.id}>{item.name}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="space-y-3">
+                      <label className="text-sm font-black text-slate-500 uppercase tracking-widest px-2">الجامعة (اختياري)</label>
+                      <select
+                        value={university}
+                        onChange={(e) => setUniversity(e.target.value)}
+                        className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-5 focus:border-primary outline-none transition-all font-bold text-lg text-slate-900 appearance-none shadow-sm"
+                      >
+                        <option value="">بدون جامعة</option>
+                        {universities
+                          .filter((item) => item.cityId === city)
+                          .map((item) => (
+                            <option key={item.id} value={item.id}>{item.name}</option>
+                          ))}
+                      </select>
                     </div>
                   </div>
 
@@ -327,10 +424,11 @@ export default function OwnerSubmitPage() {
                     </AnimatePresence>
                   </div>
 
+                  {propertyType === "student_housing" && (
                   <div className="grid md:grid-cols-2 gap-8">
                     <div className="space-y-3">
                       <label className="text-sm font-black text-slate-500 uppercase tracking-widest px-2">
-                        نوع السكن
+                        نوع الوحدة
                       </label>
                       <select
                         value={type}
@@ -356,6 +454,38 @@ export default function OwnerSubmitPage() {
                       </select>
                     </div>
                   </div>
+                  )}
+
+                  {propertyType === "apartment_rental" && (
+                    <div className="grid md:grid-cols-2 gap-8">
+                      <div className="space-y-3">
+                        <label className="text-sm font-black text-slate-500 uppercase tracking-widest px-2">عدد غرف النوم</label>
+                        <input type="number" value={bedrooms} onChange={(e) => setBedrooms(e.target.value)} placeholder="3" className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-5 font-bold text-lg text-slate-900" />
+                      </div>
+                      <label className="flex items-center gap-3 font-black text-slate-700 mt-8">
+                        <input type="checkbox" checked={furnished} onChange={(e) => setFurnished(e.target.checked)} />
+                        الشقة مفروشة
+                      </label>
+                    </div>
+                  )}
+
+                  {propertyType === "property_sale" && (
+                    <div className="grid md:grid-cols-2 gap-8">
+                      <div className="space-y-3">
+                        <label className="text-sm font-black text-slate-500 uppercase tracking-widest px-2">نوع العقار المعروض</label>
+                        <select value={saleKind} onChange={(e) => setSaleKind(e.target.value as SaleKind)} className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-5 font-bold text-lg text-slate-900">
+                          <option value="apartment">شقة</option>
+                          <option value="villa">فيلا</option>
+                          <option value="land">أرض</option>
+                          <option value="building">عمارة</option>
+                        </select>
+                      </div>
+                      <label className="flex items-center gap-3 font-black text-slate-700 mt-8">
+                        <input type="checkbox" checked={negotiable} onChange={(e) => setNegotiable(e.target.checked)} />
+                        السعر قابل للتفاوض
+                      </label>
+                    </div>
+                  )}
 
                   <div className="space-y-3">
                     <label className="text-sm font-black text-slate-500 uppercase tracking-widest px-2">
@@ -393,7 +523,7 @@ export default function OwnerSubmitPage() {
                   <div className="grid md:grid-cols-2 gap-8">
                     <div className="space-y-3">
                       <label className="text-sm font-black text-slate-500 uppercase tracking-widest px-2">
-                        السعر الشهري (شيكل)
+                        {propertyType === "property_sale" ? "سعر البيع (شيكل)" : "السعر الشهري (شيكل)"}
                       </label>
                       <input
                         type="number"
@@ -558,7 +688,7 @@ export default function OwnerSubmitPage() {
                         ملاحظة هامة
                       </h4>
                       <p className="text-primary/70 font-bold leading-relaxed">
-                        بإرسالك لهذا الطلب، أنت توافق على شروط "سكنو" لضمان
+                        بإرسالك لهذا الطلب، أنت توافق على شروط &quot;سكنو&quot; لضمان
                         نزاهة البيانات. سيتم فحص الطلب من قبل الإدارة قبل الظهور
                         للطلاب.
                       </p>

@@ -4,7 +4,7 @@ import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import {
   Sparkles, Star, TrendingUp, Users, CheckCircle, ArrowRight,
-  Phone, MessageSquare, X, Building2, MapPin, Clock, BadgeCheck,
+  Phone, MessageSquare, X, Building2, MapPin, BadgeCheck,
   Zap, Shield, Crown
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";

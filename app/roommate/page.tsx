@@ -15,10 +15,34 @@ import {
   GraduationCap,
   BookOpen,
   Check,
-  Compass,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import { motion, AnimatePresence } from "framer-motion";
+
+type GenderFilter = "all" | RoommatePost["userGender"];
+type StudyYear = NonNullable<RoommatePost["studyYear"]>;
+type StudyYearFilter = "all" | StudyYear;
+
+const genderFilters: GenderFilter[] = ["all", "male", "female"];
+const studyYears: StudyYear[] = [
+  "first",
+  "second",
+  "third",
+  "fourth",
+  "graduate",
+];
+
+function isGenderFilter(value: string): value is GenderFilter {
+  return genderFilters.includes(value as GenderFilter);
+}
+
+function isStudyYear(value: string): value is StudyYear {
+  return studyYears.includes(value as StudyYear);
+}
+
+function isStudyYearFilter(value: string): value is StudyYearFilter {
+  return value === "all" || isStudyYear(value);
+}
 
 export default function RoommatePage() {
   const [isPostModalOpen, setIsPostModalOpen] = useState(false);
@@ -27,8 +51,8 @@ export default function RoommatePage() {
   const [isLoading, setIsLoading] = useState(true);
 
   // Advanced Filter states
-  const [filterGender, setFilterGender] = useState<"all" | "male" | "female">("all");
-  const [filterYear, setFilterYear] = useState<string>("all");
+  const [filterGender, setFilterGender] = useState<GenderFilter>("all");
+  const [filterYear, setFilterYear] = useState<StudyYearFilter>("all");
   const [filterBudget, setFilterBudget] = useState<string>("all");
   const [filterLocation, setFilterLocation] = useState<string>("all");
 
@@ -41,7 +65,7 @@ export default function RoommatePage() {
   const [phone, setPhone] = useState("");
   const [description, setDescription] = useState("");
   const [major, setMajor] = useState("");
-  const [studyYear, setStudyYear] = useState<"first" | "second" | "third" | "fourth" | "graduate">("first");
+  const [studyYear, setStudyYear] = useState<StudyYear>("first");
   const [selectedHabits, setSelectedHabits] = useState<string[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -242,7 +266,11 @@ export default function RoommatePage() {
               </label>
               <select
                 value={filterGender}
-                onChange={(e) => setFilterGender(e.target.value as any)}
+                onChange={(e) => {
+                  if (isGenderFilter(e.target.value)) {
+                    setFilterGender(e.target.value);
+                  }
+                }}
                 className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl px-4 py-3.5 focus:border-primary text-slate-900 dark:text-foreground outline-none transition-all font-bold text-sm"
               >
                 <option value="all">الكل</option>
@@ -258,7 +286,11 @@ export default function RoommatePage() {
               </label>
               <select
                 value={filterYear}
-                onChange={(e) => setFilterYear(e.target.value)}
+                onChange={(e) => {
+                  if (isStudyYearFilter(e.target.value)) {
+                    setFilterYear(e.target.value);
+                  }
+                }}
                 className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl px-4 py-3.5 focus:border-primary text-slate-900 dark:text-foreground outline-none transition-all font-bold text-sm"
               >
                 <option value="all">الكل</option>
@@ -357,7 +389,7 @@ export default function RoommatePage() {
 
                       {/* Description */}
                       <p className="text-slate-600 dark:text-slate-400 font-bold leading-relaxed mb-6 line-clamp-3 text-right italic">
-                        "{post.description}"
+                        {`"${post.description}"`}
                       </p>
 
                       {/* Advanced Tags: Major & Study Year */}
@@ -549,7 +581,11 @@ export default function RoommatePage() {
                       </label>
                       <select
                         value={studyYear}
-                        onChange={(e) => setStudyYear(e.target.value as any)}
+                        onChange={(e) => {
+                          if (isStudyYear(e.target.value)) {
+                            setStudyYear(e.target.value);
+                          }
+                        }}
                         className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl px-6 py-4 text-right focus:border-primary text-slate-900 dark:text-foreground outline-none transition-all font-bold"
                       >
                         <option value="first">سنة أولى</option>

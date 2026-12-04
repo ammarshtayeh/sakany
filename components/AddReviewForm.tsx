@@ -74,7 +74,10 @@ export default function AddReviewForm({
   }
 
   return (
-    <div className="bg-white border border-slate-200 rounded-3xl p-8 md:p-12">
+    <div
+      data-listing-id={listingId}
+      className="bg-white border border-slate-200 rounded-3xl p-8 md:p-12"
+    >
       <h3 className="text-2xl md:text-3xl font-black text-slate-900 mb-6">
         أضف تقييمك
       </h3>
